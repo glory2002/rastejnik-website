@@ -2767,6 +2767,131 @@ input[type="month"]::-webkit-calendar-picker-indicator {
   transition: transform var(--card-surface-duration) var(--card-surface-ease);
 }
 
+/* Competence age cards: the outer pieces pulse together, in toward the
+   center and back out. Phones have no hover, so the same motion plays on its own. */
+.competence-mark {
+  overflow: visible;
+  fill: currentColor;
+}
+
+.competence-mark-gem {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes competence-gem-n {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(1.6px);
+  }
+  75% {
+    transform: translateY(-1.6px);
+  }
+}
+
+@keyframes competence-gem-s {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-1.6px);
+  }
+  75% {
+    transform: translateY(1.6px);
+  }
+}
+
+@keyframes competence-gem-e {
+  0%,
+  50%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-1.6px);
+  }
+  75% {
+    transform: translateX(1.6px);
+  }
+}
+
+@keyframes competence-gem-w {
+  0%,
+  50%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(1.6px);
+  }
+  75% {
+    transform: translateX(-1.6px);
+  }
+}
+
+.group:hover .competence-mark-gem,
+.group:focus-visible .competence-mark-gem,
+.group:focus-within .competence-mark-gem {
+  animation-duration: 1.8s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.group:hover .competence-mark-n,
+.group:focus-visible .competence-mark-n,
+.group:focus-within .competence-mark-n {
+  animation-name: competence-gem-n;
+}
+
+.group:hover .competence-mark-s,
+.group:focus-visible .competence-mark-s,
+.group:focus-within .competence-mark-s {
+  animation-name: competence-gem-s;
+}
+
+.group:hover .competence-mark-e,
+.group:focus-visible .competence-mark-e,
+.group:focus-within .competence-mark-e {
+  animation-name: competence-gem-e;
+}
+
+.group:hover .competence-mark-w,
+.group:focus-visible .competence-mark-w,
+.group:focus-within .competence-mark-w {
+  animation-name: competence-gem-w;
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference),
+  (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .competence-mark-gem {
+    animation-duration: 1.8s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .competence-mark-n {
+    animation-name: competence-gem-n;
+  }
+
+  .competence-mark-s {
+    animation-name: competence-gem-s;
+  }
+
+  .competence-mark-e {
+    animation-name: competence-gem-e;
+  }
+
+  .competence-mark-w {
+    animation-name: competence-gem-w;
+  }
+}
+
 .parental-tile:hover,
 .parental-tile:focus-visible,
 .parental-tile:has(:focus-visible),
@@ -2792,6 +2917,12 @@ input[type="month"]::-webkit-calendar-picker-indicator {
   .parental-tile .icon-token {
     transform: none;
     transition: none;
+    animation: none;
+  }
+
+  .competence-mark-gem {
+    animation: none;
+    transform: none;
   }
 
   .parental-tile,
