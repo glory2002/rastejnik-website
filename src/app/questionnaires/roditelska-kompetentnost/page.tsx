@@ -53,9 +53,9 @@ export const metadata: Metadata = {
 export default function ParentalCompetencePage() {
   return (
     <main>
-      <Header variant="framed" surface="bg-accent-orange-light" />
+      <Header variant="framed" surface="bg-cream" />
 
-      <section className="w-full bg-accent-orange-light py-16 md:py-24">
+      <section className="w-full bg-cream py-16 md:py-24">
         <Container>
           <LinkButton href="/questionnaires" icon="back" className="mb-8">
             Въпросници

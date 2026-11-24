@@ -31,7 +31,7 @@ import {
 import { completeOnboarding, isLoggedIn } from "@/lib/authMock";
 
 const inputClassName =
-  "w-full border-[1.5px] border-border-green bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
+  "w-full border-[1.5px] border-border bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
 
 function FormField({
   label,
@@ -99,9 +99,9 @@ function OnboardStepShell({
 
 /** Active diamond — pale wash, dark shevitsa on top. */
 const trafficLightActiveBg: Record<OverallLevel, string> = {
-  red: "bg-status-red-solid",
-  yellow: "bg-accent-orange-solid",
-  green: "bg-primary-wash-solid",
+  red: "bg-traffic-red-active",
+  yellow: "bg-traffic-orange",
+  green: "bg-traffic-green-active",
 };
 
 const trafficLightActiveInk: Record<OverallLevel, string> = {
@@ -112,9 +112,9 @@ const trafficLightActiveInk: Record<OverallLevel, string> = {
 
 /** Idle squares stay paler solids (no motif). */
 const trafficLightIdleBg: Record<OverallLevel, string> = {
-  red: "bg-[#f0d4d2]",
-  yellow: "bg-cream-solid",
-  green: "bg-primary-light-solid",
+  red: "bg-traffic-red",
+  yellow: "bg-cream-strong",
+  green: "bg-traffic-green",
 };
 
 /**
@@ -688,7 +688,7 @@ export function QuestionnaireFlow({
                     </div>
 
                     <div className="wave-progress-bar @container relative w-full">
-                      <div className="wave-progress-track absolute inset-0 bg-cream-solid" />
+                      <div className="wave-progress-track absolute inset-0 bg-cream-strong" />
                       <div
                         className="wave-progress-fill absolute inset-y-0 left-0 transition-[width] duration-500 ease-out"
                         style={{
@@ -793,7 +793,7 @@ export function QuestionnaireFlow({
                   </div>
 
                   <div className="wave-progress-bar @container relative w-full">
-                    <div className="wave-progress-track absolute inset-0 bg-cream-solid" />
+                    <div className="wave-progress-track absolute inset-0 bg-cream-strong" />
                     <div
                       className="wave-progress-fill absolute inset-y-0 left-0 transition-[width] duration-500 ease-out"
                       style={{
@@ -880,7 +880,7 @@ export function QuestionnaireFlow({
                   )}
                 </Meta>
                 <div className="wave-progress-bar @container relative mx-auto w-full">
-                  <div className="wave-progress-track absolute inset-0 bg-cream-solid" />
+                  <div className="wave-progress-track absolute inset-0 bg-cream-strong" />
                   <div
                     className="wave-progress-fill absolute inset-y-0 left-0 transition-[width] duration-500 ease-out"
                     style={{ width: `${progress}%` }}
@@ -936,15 +936,15 @@ export function QuestionnaireFlow({
                                 key={opt.value}
                                 className={`flex cursor-pointer items-center gap-3 border-[1.5px] px-4 py-3.5 text-left text-[16px] font-medium transition-colors duration-150 ease-out ${
                                   checked
-                                    ? "border-primary bg-primary-light-solid text-primary-dark"
-                                    : "border-border-green bg-white text-primary-dark hover:border-primary"
+                                    ? "border-primary bg-primary-wash text-primary-dark"
+                                    : "border-border bg-white text-primary-dark hover:border-primary"
                                 }`}
                               >
                                 <span
                                   className={`flex h-7 w-7 shrink-0 items-center justify-center border-[1.5px] ${
                                     checked
                                       ? "border-primary bg-white"
-                                      : "border-border-green"
+                                      : "border-border"
                                   }`}
                                   aria-hidden
                                 >
@@ -1003,7 +1003,7 @@ export function QuestionnaireFlow({
                               className={`cursor-pointer rounded-full border-[1.5px] px-5 py-2.5 text-action font-bold uppercase transition-colors duration-150 ease-out ${
                                 checked
                                   ? "border-primary bg-primary text-white"
-                                  : "border-border-green bg-primary-light-solid text-primary-dark hover:border-primary"
+                                  : "border-border bg-primary-wash text-primary-dark hover:border-primary"
                               }`}
                             >
                               <input

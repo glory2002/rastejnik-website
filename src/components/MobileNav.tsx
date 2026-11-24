@@ -86,7 +86,7 @@ export function MobileNav({
         ))}
       </ul>
 
-      <div className="mt-5 border-t border-border-green pt-5">
+      <div className="mt-5 border-t border-border pt-5">
         <Label as="p" tone="muted" className="mb-1">
           Моят профил
         </Label>

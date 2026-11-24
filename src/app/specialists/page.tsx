@@ -55,11 +55,10 @@ export default function SpecialistsPage() {
 
       <section className="relative w-full pb-12 sm:pb-16 md:pb-24">
         <Container>
-          <ul className="directory-fan border-t border-border-green">
+          <ul className="directory-fan flex flex-col gap-stack">
             {associations.map((association, index) => (
               <li
                 key={association.name}
-                className="border-b border-border-green"
                 style={{ "--directory-fan-index": index } as CSSProperties}
               >
                 <Reveal delay={Math.min(index * 60, 180)}>

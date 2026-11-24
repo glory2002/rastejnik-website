@@ -21,10 +21,10 @@ import {
 } from "@/data/questionnaires";
 
 const heroBackground: Record<QuestionnaireAccent, string> = {
-  pink: "bg-accent-pink-light",
-  orange: "bg-accent-orange-light",
-  green: "bg-accent-green-light",
-  blue: "bg-accent-blue-light",
+  pink: "bg-accent-pink-wash",
+  orange: "bg-accent-orange-wash",
+  green: "bg-accent-green-wash",
+  blue: "bg-accent-blue-wash",
 };
 
 const heroTitle: Record<QuestionnaireAccent, string> = {

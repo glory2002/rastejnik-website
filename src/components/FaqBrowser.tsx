@@ -10,7 +10,7 @@ import { faqQuestions } from "@/data/faq";
 const PAGE_SIZE = 12;
 
 const searchInputClassName =
-  "w-full border-[1.5px] border-border-green bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors placeholder:text-primary-dark/40 focus:border-primary";
+  "w-full border-[1.5px] border-border bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors placeholder:text-primary-dark/40 focus:border-primary";
 
 /** Full question browser on /faq — search + load-more, no category filters. */
 export function FaqBrowser() {

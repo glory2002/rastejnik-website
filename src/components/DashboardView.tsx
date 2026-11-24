@@ -43,7 +43,7 @@ import {
 } from "@/components/ui/Typography";
 
 const formInputClassName =
-  "w-full border-[1.5px] border-border-green bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
+  "w-full border-[1.5px] border-border bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
 
 export const ageAccentTabActive: Record<QuestionnaireAccent, string> = {
   pink: "border-accent-pink bg-accent-pink text-white",
@@ -245,7 +245,7 @@ function ChildTabs({
                 className={`flex items-center rounded-full border-[1.5px] transition-colors max-md:w-full ${
                   isActive
                     ? activeColorClasses
-                    : `border-border-green bg-white text-primary-dark ${accentHoverClasses}`
+                    : `border-border bg-white text-primary-dark ${accentHoverClasses}`
                 }`}
               >
                 <button
@@ -836,11 +836,11 @@ export function ResultsTable({
   return (
     <>
       <div className="flex w-full flex-col gap-1.5">
-        <div className="border-[1.5px] border-border-green bg-white md:hidden">
+        <div className="border-[1.5px] border-border bg-white md:hidden">
           <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-3 py-5">
             <button
               type="button"
-              className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border-green bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
               aria-label="Предишен период"
               disabled={activeColumn === 0}
               onClick={() => showColumn(activeColumn - 1)}
@@ -855,7 +855,7 @@ export function ResultsTable({
             </div>
             <button
               type="button"
-              className="flex h-11 w-11 items-center justify-center justify-self-end rounded-full border-[1.5px] border-border-green bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
+              className="flex h-11 w-11 items-center justify-center justify-self-end rounded-full border-[1.5px] border-border bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
               aria-label="Следващ период"
               disabled={activeColumn >= columnCount - 1}
               onClick={() => showColumn(activeColumn + 1)}
@@ -872,7 +872,7 @@ export function ResultsTable({
               <div
                 key={domain}
                 className={`flex min-h-[4.75rem] items-center justify-between gap-3 px-4 py-4 max-[22rem]:min-h-[6rem] ${
-                  domainIndex > 0 ? "border-t border-border-green/30" : ""
+                  domainIndex > 0 ? "border-t border-border-subtle" : ""
                 }`}
               >
                 <div className="min-w-0 flex-1 text-left text-[16px] font-bold leading-[1.3] text-primary-dark">
@@ -898,7 +898,7 @@ export function ResultsTable({
         </div>
 
         <div
-          className={`relative border-[1.5px] border-border-green bg-white max-md:hidden ${
+          className={`relative border-[1.5px] border-border bg-white max-md:hidden ${
             columnCount === 1 ? "w-max max-w-full" : "w-full"
           }`}
         >
@@ -920,7 +920,7 @@ export function ResultsTable({
               }}
             >
               <div
-                className="sticky left-0 z-10 bg-primary-light-solid"
+                className="sticky left-0 z-10 bg-primary-wash"
                 style={{
                   width: labelWidth,
                   gridRow: 1,
@@ -930,7 +930,7 @@ export function ResultsTable({
               {table.columns.map((label, columnIndex) => (
                 <div
                   key={label}
-                  className="bg-primary-light-solid px-3 py-5 text-center text-label font-bold text-primary"
+                  className="bg-primary-wash px-3 py-5 text-center text-label font-bold text-primary"
                   style={{ gridRow: 1, gridColumn: columnIndex + 2 }}
                 >
                   {label}
@@ -941,7 +941,7 @@ export function ResultsTable({
                 <div
                   key={`${domain}-label`}
                   className={`sticky left-0 z-10 flex items-center bg-white px-4 py-4 text-left text-[16px] font-bold leading-[1.3] text-primary-dark ${
-                    domainIndex > 0 ? "border-t border-border-green/30" : ""
+                    domainIndex > 0 ? "border-t border-border-subtle" : ""
                   }`}
                   style={{
                     width: labelWidth,
@@ -974,7 +974,7 @@ export function ResultsTable({
                           ? "flex self-stretch items-stretch justify-center px-1.5 py-1.5"
                           : `flex items-center justify-center px-2 py-4 ${
                               domainIndex > 0
-                                ? "border-t border-border-green/30"
+                                ? "border-t border-border-subtle"
                                 : ""
                             }`
                       }
@@ -1001,7 +1001,7 @@ export function ResultsTable({
                                   )
                               : undefined
                           }
-                          className={`flex h-full w-full items-center justify-center border border-dashed border-border-green/40 bg-[rgba(109,149,75,0.03)] transition-colors ${
+                          className={`flex h-full w-full items-center justify-center border border-dashed border-primary-wash bg-primary-mist transition-colors ${
                             cell.kind === "pending"
                               ? "group/fill cursor-pointer hover:bg-cream focus-within:bg-cream has-[[aria-expanded=true]]:bg-cream"
                               : ""
@@ -1072,7 +1072,7 @@ export function ResultsTable({
           aria-valuemax={showScrollbar ? Math.round(maxScroll) : undefined}
           className={`relative h-2 w-full max-md:hidden ${
             showScrollbar
-              ? "cursor-pointer bg-primary-light-solid"
+              ? "cursor-pointer bg-primary-wash"
               : "pointer-events-none bg-transparent"
           }`}
           onPointerDown={showScrollbar ? onTrackPointerDown : undefined}
@@ -1084,7 +1084,7 @@ export function ResultsTable({
                 width: `${thumbWidthPct}%`,
                 left: `${thumbLeftPct}%`,
                 backgroundImage:
-                  "linear-gradient(90deg, var(--color-primary-light-solid) 0%, var(--color-primary) 72%, color-mix(in srgb, var(--color-primary) 55%, var(--color-primary-dark) 45%) 100%)",
+                  "linear-gradient(90deg, var(--color-primary-wash) 0%, var(--color-primary) 72%, color-mix(in srgb, var(--color-primary) 55%, var(--color-primary-dark) 45%) 100%)",
               }}
               onPointerDown={onThumbPointerDown}
             />
@@ -1142,7 +1142,7 @@ function ParentalQuestionnaireCard({
 
   if (domains.length > 0) {
     return (
-      <div className="flex flex-col gap-4 overflow-visible border-[1.5px] border-border-green bg-white px-4 py-5">
+      <div className="flex flex-col gap-4 overflow-visible border-[1.5px] border-border bg-white px-4 py-5">
         <div className="flex items-center gap-3">
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-visible">
             <TokenIcon
@@ -1168,7 +1168,7 @@ function ParentalQuestionnaireCard({
               const tabClass = `flex flex-1 items-center justify-center border-[1.5px] px-2 py-1.5 text-center text-[14px] font-bold leading-[1.5] transition-colors ${
                 isActive
                   ? activeClass
-                  : "border-border-green/50 bg-white text-primary-dark/35 hover:border-border-green hover:text-primary-dark/55"
+                  : "border-accent-green-wash bg-white text-primary-dark/35 hover:border-border hover:text-primary-dark/55"
               }`;
 
               if (!showFill) {
@@ -1229,7 +1229,7 @@ function ParentalQuestionnaireCard({
                 })
               }
               aria-label={`Насоки за ${result.domain}, ${activeBand?.label ?? "Резултат"}: ${result.percentage}%`}
-              className="group -mx-4 flex items-center justify-between gap-3 border-t border-border-green/30 px-4 py-2.5 text-left transition-colors duration-150 first:border-t-0 hover:bg-cream focus-visible:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="group -mx-4 flex items-center justify-between gap-3 border-t border-border-subtle px-4 py-2.5 text-left transition-colors duration-150 first:border-t-0 hover:bg-cream focus-visible:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span className="min-w-0 text-[16px] font-bold leading-[1.3] text-primary-dark transition-colors duration-150 group-hover:text-primary">
                 {result.domain}
@@ -1256,7 +1256,7 @@ function ParentalQuestionnaireCard({
 
   return (
     <div
-      className={`${cardSurfaceClass} parental-tile flex h-full min-h-[6.25rem] min-w-0 items-center gap-3 overflow-visible border-[1.5px] border-border-green bg-white px-3 py-5 sm:min-h-[7rem] sm:px-5 sm:py-6 md:min-h-[7.5rem] md:px-5 md:py-7`}
+      className={`${cardSurfaceClass} parental-tile flex h-full min-h-[6.25rem] min-w-0 items-center gap-3 overflow-visible border-[1.5px] border-border bg-white px-3 py-5 sm:min-h-[7rem] sm:px-5 sm:py-6 md:min-h-[7.5rem] md:px-5 md:py-7`}
     >
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-visible">
         <TokenIcon
@@ -1322,8 +1322,8 @@ function EarlyDevelopmentSection({
                 isActive
                   ? ageAccentTabActive[band.accent]
                   : isFuture
-                    ? "border-border-green/50 bg-white text-primary-dark/35 hover:border-border-green hover:text-primary-dark/55"
-                    : "border-border-green bg-white text-primary-dark hover:border-primary hover:text-primary"
+                    ? "border-accent-green-wash bg-white text-primary-dark/35 hover:border-border hover:text-primary-dark/55"
+                    : "border-border bg-white text-primary-dark hover:border-primary hover:text-primary"
               }`}
             >
               {band.shortTitle}

@@ -67,7 +67,7 @@ function TipBody({ blocks }: { blocks: TipBlock[] }) {
         return (
           <div
             key={index}
-            className="bg-primary-light-solid px-6 py-5 text-base font-bold leading-[1.4] text-primary-dark"
+            className="bg-primary-wash px-6 py-5 text-base font-bold leading-[1.4] text-primary-dark"
           >
             {block.text}
           </div>
@@ -123,7 +123,7 @@ export default async function TipArticlePage({ params }: PageProps) {
             </Reveal>
 
             <Reveal delay={220}>
-              <div className="mt-8 border-t border-border-green pt-6 sm:mt-10 sm:pt-8">
+              <div className="mt-8 border-t border-border pt-6 sm:mt-10 sm:pt-8">
                 <LinkButton
                   href={category ? `/tips#${category.slug}` : "/tips"}
                   icon="back"

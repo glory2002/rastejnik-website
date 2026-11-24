@@ -33,7 +33,7 @@ export function DashboardTableDemo({ table }: { table: DashboardTable }) {
               className={`border-[1.5px] px-4 py-2 text-[14px] font-bold transition-colors ${
                 isActive
                   ? ageAccentTabActive[band.accent]
-                  : "border-border-green bg-white text-primary-dark hover:border-primary hover:text-primary"
+                  : "border-border bg-white text-primary-dark hover:border-primary hover:text-primary"
               }`}
             >
               {band.shortTitle}

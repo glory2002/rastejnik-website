@@ -239,7 +239,7 @@ export function Header({
 
   const headerWash = isFramed
     ? (surface ?? "bg-cream")
-    : "bg-primary-light";
+    : "bg-primary-wash";
 
   return (
     <>
@@ -248,7 +248,7 @@ export function Header({
         className={
           isStatic
             ? `fixed inset-x-0 top-0 z-50 w-full bg-white transition-transform will-change-transform ${
-                isFramed ? "" : "border-b border-border-green"
+                isFramed ? "" : "border-b border-border"
               } ${hideClass}`
             : `fixed inset-x-0 top-0 z-50 w-full transition-[background-color,transform,box-shadow] will-change-transform ${
                 isWhiteSurface || menuOpen ? "bg-white shadow-sm" : "bg-transparent"

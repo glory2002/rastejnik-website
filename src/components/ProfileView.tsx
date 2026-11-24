@@ -16,7 +16,7 @@ import {
 } from "@/lib/profileMock";
 
 const inputClassName =
-  "w-full border-[1.5px] border-border-green bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
+  "w-full border-[1.5px] border-border bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
 
 function FormField({
   label,
@@ -160,7 +160,7 @@ export function ProfileView() {
       </div>
 
       {saved ? (
-        <p className="bg-primary-light-solid px-5 py-4 text-base font-bold leading-[1.4] text-primary-dark">
+        <p className="bg-primary-wash px-5 py-4 text-base font-bold leading-[1.4] text-primary-dark">
           Промените са запазени.
         </p>
       ) : null}

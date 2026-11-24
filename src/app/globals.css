@@ -1,46 +1,46 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Green. Base, then its pale fields. */
   --color-primary: #6d954b;
   --color-primary-dark: #385d30;
-  --color-primary-light: rgba(109, 149, 75, 0.08);
-  /* Solid match of primary-light over white — for sticky/opaque surfaces. */
-  --color-primary-light-solid: #f3f6f0;
-  --color-secondary: #e9b063;
-  /* Solid wash of secondary over white — same look as 9% yellow, no alpha. */
-  --color-cream: color-mix(in srgb, var(--color-secondary) 9%, white);
-  /*
-   * Stronger solid cream for masked patterns (wave track). The page cream
-   * is a faint wash of secondary over white — too light as a repeating glyph fill.
-   */
-  --color-cream-solid: #f3dfc5;
-  --color-footer-text: #e6ebe6;
-  --color-border-green: rgba(109, 149, 75, 0.2);
+  --color-primary-wash: #f3f6f0;
+  --color-primary-mist: #fbfcfa;
 
-  /*
-   * Shared 4-color accent set (also used by the icon marks and the
-   * questionnaire wave progress bar) — reused wherever content needs to be
-   * told apart by color without inventing a one-off hex value.
-   */
-  --color-accent-pink: #f27a97;
-  /* Same gold as secondary — kept so the pink/orange/green/blue accent set stays complete. */
+  /* Gold. Base, text ink, page cream, the stronger cream shared by the wave and the idle yellow diamond. */
+  --color-secondary: #e9b063;
   --color-accent-orange: var(--color-secondary);
-  /* Darker orange for age-card titles on a light fill. */
   --color-accent-orange-ink: #bf5f00;
-  --color-accent-green: #6d954b;
+  --color-cream: color-mix(in srgb, var(--color-secondary) 9%, white);
+  /* Age-card field. One step darker than the page cream so the card reads on a cream section. */
+  --color-accent-orange-wash: color-mix(in srgb, var(--color-secondary) 18%, white);
+  --color-cream-strong: #f3dfc5;
+
+  /* Accents, in pink / green / blue. Full color, then the pale card wash. */
+  --color-accent-pink: #f27a97;
+  --color-accent-pink-wash: color-mix(in srgb, var(--color-accent-pink) 12%, white);
+  --color-accent-green: var(--color-primary);
+  --color-accent-green-wash: #f0f4ed;
   --color-accent-blue: #476abf;
-  /* Status red for the results screen's traffic-light indicator (no green/orange equivalent needed — those reuse --color-primary / --color-accent-orange). */
-  --color-status-red: #c1443e;
-  --color-status-red-light: rgba(193, 68, 62, 0.12);
-  --color-status-red-solid: color-mix(in srgb, var(--color-status-red) 18%, white);
-  --color-accent-orange-solid: color-mix(in srgb, var(--color-accent-orange) 18%, white);
-  --color-primary-wash-solid: color-mix(in srgb, var(--color-primary) 18%, white);
-  --color-accent-orange-light: rgba(233, 176, 99, 0.1);
-  --color-accent-pink-light: rgba(242, 122, 151, 0.1);
-  --color-accent-pink-solid: color-mix(in srgb, var(--color-accent-pink) 7%, white);
-  --color-accent-green-light: rgba(109, 149, 75, 0.1);
-  --color-accent-blue-light: rgba(71, 106, 191, 0.1);
+  --color-accent-blue-wash: #edf0f9;
   --color-accent-blue-solid: color-mix(in srgb, var(--color-accent-blue) 8%, white);
+
+  /* Status red. Ink, then the pale field. */
+  --color-status-red: #c1443e;
+  --color-status-red-wash: #f8e9e8;
+
+  /* Traffic diamonds, in red / orange / green. Idle fills are hand-picked; active red and green are mixes. */
+  --color-traffic-red: #f2c7c7;
+  --color-traffic-red-active: color-mix(in srgb, var(--color-status-red) 18%, white);
+  --color-traffic-orange: #f4e3ca;
+  --color-traffic-green: #d7e3ca;
+  --color-traffic-green-active: color-mix(in srgb, var(--color-primary) 18%, white);
+
+  /* Chrome. */
+  --color-border: #e2eadb;
+  --color-border-subtle: #f6f9f4;
+  --color-footer-text: #e6ebe6;
+
   --font-sans: var(--font-adys), system-ui, sans-serif;
 
   /*
@@ -2783,14 +2783,14 @@ input[type="month"]::-webkit-calendar-picker-indicator {
 }
 
 /*
- * Directory / list rows sitting on cream — white wash on hover,
- * raw :hover so it also reads in the Cursor preview.
+ * Directory rows sit on the cream page as white cards.
+ * Hover stays on :hover so the shevitsa still reacts in the preview.
  */
 .directory-fan > li {
   position: sticky;
   top: 0;
   z-index: calc(1 + var(--directory-fan-index, 0));
-  background-color: var(--color-cream);
+  background-color: var(--color-white, white);
 }
 
 .directory-row {
@@ -2798,7 +2798,7 @@ input[type="month"]::-webkit-calendar-picker-indicator {
   --news-shevitsa-spread: 0.32rem;
   --news-shevitsa-ink: var(--opacity-news-shevitsa, 0.7);
   overflow: visible;
-  background-color: var(--color-cream);
+  background-color: var(--color-white, white);
   transition-property: background-color;
   transition-duration: var(--card-surface-duration, 200ms);
   transition-timing-function: var(--card-surface-ease, ease-out);
@@ -2991,7 +2991,7 @@ input[type="month"]::-webkit-calendar-picker-indicator {
 .parental-tile:focus-visible,
 .parental-tile:has(:focus-visible),
 .parental-tile:has([aria-expanded="true"]) {
-  background-color: var(--color-primary-light-solid);
+  background-color: var(--color-primary-wash);
   border-color: var(--color-secondary);
 }
 

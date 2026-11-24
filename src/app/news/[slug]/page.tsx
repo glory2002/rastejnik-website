@@ -73,7 +73,7 @@ function NewsBody({ blocks }: { blocks: NewsBlock[] }) {
         return (
           <div
             key={index}
-            className="bg-primary-light-solid px-6 py-5 text-base font-bold leading-[1.4] text-primary-dark"
+            className="bg-primary-wash px-6 py-5 text-base font-bold leading-[1.4] text-primary-dark"
           >
             {block.text}
           </div>
@@ -129,7 +129,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
             </Reveal>
 
             <Reveal delay={140}>
-              <div className="mt-8 border-t border-border-green pt-6 sm:mt-10 sm:pt-8">
+              <div className="mt-8 border-t border-border pt-6 sm:mt-10 sm:pt-8">
                 <LinkButton href="/news" icon="back">
                   Всички новини
                 </LinkButton>

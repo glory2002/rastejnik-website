@@ -25,7 +25,7 @@ export function ProfileMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Профилно меню"
-        className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border-green bg-primary-light-solid transition-colors hover:border-primary md:h-9 md:w-9"
+        className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border bg-primary-wash transition-colors hover:border-primary md:h-9 md:w-9"
       >
         <Image
           src="/images/profile.svg"
@@ -37,18 +37,18 @@ export function ProfileMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-[calc(100%+10px)] z-50 min-w-[160px] border-[1.5px] border-border-green bg-white p-1 text-left shadow-[0_12px_32px_rgba(31,66,35,0.12)]">
+        <div className="absolute right-0 top-[calc(100%+10px)] z-50 min-w-[160px] border-[1.5px] border-border bg-white p-1 text-left shadow-[0_12px_32px_rgba(31,66,35,0.12)]">
           <Link
             href="/dashboard"
             onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center px-4 py-2.5 text-label font-medium text-primary-dark transition-colors hover:bg-primary-light hover:text-primary md:min-h-0"
+            className="flex min-h-11 items-center px-4 py-2.5 text-label font-medium text-primary-dark transition-colors hover:bg-primary-wash hover:text-primary md:min-h-0"
           >
             Табло
           </Link>
           <Link
             href="/profile"
             onClick={() => setOpen(false)}
-            className="flex min-h-11 items-center px-4 py-2.5 text-label font-medium text-primary-dark transition-colors hover:bg-primary-light hover:text-primary md:min-h-0"
+            className="flex min-h-11 items-center px-4 py-2.5 text-label font-medium text-primary-dark transition-colors hover:bg-primary-wash hover:text-primary md:min-h-0"
           >
             Профил
           </Link>
@@ -60,7 +60,7 @@ export function ProfileMenu() {
               // Full navigation so every header remounts with guest buttons.
               window.location.assign("/");
             }}
-            className="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-label font-medium text-primary-dark transition-colors hover:bg-primary-light hover:text-primary md:min-h-0"
+            className="flex min-h-11 w-full items-center px-4 py-2.5 text-left text-label font-medium text-primary-dark transition-colors hover:bg-primary-wash hover:text-primary md:min-h-0"
           >
             Изход
           </button>

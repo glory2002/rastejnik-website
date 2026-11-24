@@ -12,7 +12,7 @@ import { FormChevron } from "@/components/icons/FormChevron";
 import { Label } from "@/components/ui/Typography";
 
 const triggerClassName =
-  "flex w-full items-center justify-between gap-3 border-[1.5px] border-border-green bg-white px-4 py-3 text-left text-base outline-none transition-colors hover:border-primary focus-visible:border-primary data-[open=true]:border-primary disabled:pointer-events-none disabled:opacity-40";
+  "flex w-full items-center justify-between gap-3 border-[1.5px] border-border bg-white px-4 py-3 text-left text-base outline-none transition-colors hover:border-primary focus-visible:border-primary data-[open=true]:border-primary disabled:pointer-events-none disabled:opacity-40";
 
 
 export function Select({
@@ -148,7 +148,7 @@ export function Select({
             ref={menuRef}
             id={listId}
             role="listbox"
-            className="z-[70] overflow-y-auto border-[1.5px] border-border-green bg-white py-1 shadow-[0_8px_24px_rgba(56,93,48,0.12)]"
+            className="z-[70] overflow-y-auto border-[1.5px] border-border bg-white py-1 shadow-[0_8px_24px_rgba(56,93,48,0.12)]"
             style={{
               position: "fixed",
               top: menuBox.top,
@@ -169,9 +169,9 @@ export function Select({
                   aria-selected={selected}
                   className={`flex w-full px-4 py-3 text-left text-base transition-colors ${
                     selected
-                      ? "bg-primary-light-solid font-medium text-primary-dark"
+                      ? "bg-primary-wash font-medium text-primary-dark"
                       : "text-primary-dark"
-                  } ${active ? "bg-primary-light-solid" : ""}`}
+                  } ${active ? "bg-primary-wash" : ""}`}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => choose(option)}
                 >

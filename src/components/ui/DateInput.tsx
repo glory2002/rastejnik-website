@@ -25,7 +25,7 @@ const MIN_YEAR = 1920;
 const POPUP_WIDTH = 320;
 
 const triggerClassName =
-  "flex w-full items-center justify-between gap-3 border-[1.5px] border-border-green bg-white px-4 py-3 text-left text-base outline-none transition-colors hover:border-primary focus-visible:border-primary data-[open=true]:border-primary disabled:pointer-events-none disabled:opacity-40";
+  "flex w-full items-center justify-between gap-3 border-[1.5px] border-border bg-white px-4 py-3 text-left text-base outline-none transition-colors hover:border-primary focus-visible:border-primary data-[open=true]:border-primary disabled:pointer-events-none disabled:opacity-40";
 
 function pad(value: number) {
   return String(value).padStart(2, "0");
@@ -252,7 +252,7 @@ export function DateInput({
             id={dialogId}
             role="dialog"
             aria-label={ariaLabel}
-            className="z-[70] border-[1.5px] border-border-green bg-white p-4 shadow-[0_8px_24px_rgba(56,93,48,0.12)]"
+            className="z-[70] border-[1.5px] border-border bg-white p-4 shadow-[0_8px_24px_rgba(56,93,48,0.12)]"
             style={{
               position: "fixed",
               top: box.top,
@@ -317,8 +317,8 @@ export function DateInput({
                           isSelected
                             ? "bg-primary text-white"
                             : inMonth
-                              ? "text-primary-dark hover:bg-primary-light-solid"
-                              : "text-primary-dark/35 hover:bg-primary-light-solid"
+                              ? "text-primary-dark hover:bg-primary-wash"
+                              : "text-primary-dark/35 hover:bg-primary-wash"
                         } ${!isSelected && isToday ? "ring-1 ring-inset ring-primary" : ""}`}
                         onClick={() => choose(day)}
                         onKeyDown={onDayKeyDown}
@@ -374,7 +374,7 @@ export function DateInput({
                         className={`py-3 text-base transition-colors disabled:pointer-events-none disabled:opacity-30 ${
                           isSelected
                             ? "bg-primary text-white"
-                            : "text-primary-dark hover:bg-primary-light-solid"
+                            : "text-primary-dark hover:bg-primary-wash"
                         }`}
                         onClick={() => {
                           setCursor((current) => {

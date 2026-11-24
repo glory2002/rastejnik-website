@@ -3,7 +3,7 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #476abf;
+        fill: var(--color-accent-blue, #476abf);
       }
     </style>
   </defs>

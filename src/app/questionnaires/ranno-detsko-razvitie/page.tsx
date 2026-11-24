@@ -19,10 +19,10 @@ const parentCategory = questionnaireCategories.find(
 )!;
 
 const accentClasses: Record<QuestionnaireAccent, string> = {
-  pink: "bg-accent-pink-light text-accent-pink",
-  orange: "bg-accent-orange-light text-accent-orange-ink",
-  green: "bg-accent-green-light text-accent-green",
-  blue: "bg-accent-blue-light text-accent-blue",
+  pink: "bg-accent-pink-wash text-accent-pink",
+  orange: "bg-accent-orange-wash text-accent-orange-ink",
+  green: "bg-accent-green-wash text-accent-green",
+  blue: "bg-accent-blue-wash text-accent-blue",
 };
 
 export const metadata: Metadata = {

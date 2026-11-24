@@ -4,7 +4,7 @@ import { useRef, type InputHTMLAttributes } from "react";
 import { FormChevron } from "@/components/icons/FormChevron";
 
 const fieldClassName =
-  "number-input-plain w-full border-[1.5px] border-border-green bg-white py-3 pl-4 pr-11 text-base text-primary-dark outline-none transition-colors focus:border-primary";
+  "number-input-plain w-full border-[1.5px] border-border bg-white py-3 pl-4 pr-11 text-base text-primary-dark outline-none transition-colors focus:border-primary";
 
 function toFinite(value: string | number | undefined): number | undefined {
   if (value === "" || value == null) return undefined;

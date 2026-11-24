@@ -15,10 +15,10 @@ import type {
 const LG_VISIBLE = 3;
 
 const accentClasses: Record<QuestionnaireAccent, string> = {
-  pink: "bg-accent-pink-light text-accent-pink",
-  orange: "bg-accent-orange-light text-accent-orange-ink",
-  green: "bg-accent-green-light text-accent-green",
-  blue: "bg-accent-blue-light text-accent-blue",
+  pink: "bg-accent-pink-wash text-accent-pink",
+  orange: "bg-accent-orange-wash text-accent-orange-ink",
+  green: "bg-accent-green-wash text-accent-green",
+  blue: "bg-accent-blue-wash text-accent-blue",
 };
 
 function useVisibleCount() {

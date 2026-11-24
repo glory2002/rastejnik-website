@@ -5,8 +5,8 @@ import { cardSurfaceClass } from "@/components/ui/cardSurface";
 import { Body, Heading, Meta } from "@/components/ui/Typography";
 
 export const newsCardWashes = [
-  { wash: "bg-accent-pink-solid", shevitsa: "pink" },
-  { wash: "bg-primary-light-solid", shevitsa: "green" },
+  { wash: "bg-accent-pink-wash", shevitsa: "pink" },
+  { wash: "bg-primary-wash", shevitsa: "green" },
   { wash: "bg-cream", shevitsa: "orange" },
 ] as const;
 

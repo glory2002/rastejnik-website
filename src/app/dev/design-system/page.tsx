@@ -124,10 +124,10 @@ const ageTabToken = {
 } as const;
 
 const accentCardClass = {
-  pink: "bg-accent-pink-light text-accent-pink",
-  orange: "bg-accent-orange-light text-accent-orange-ink",
-  green: "bg-accent-green-light text-accent-green",
-  blue: "bg-accent-blue-light text-accent-blue",
+  pink: "bg-accent-pink-wash text-accent-pink",
+  orange: "bg-accent-orange-wash text-accent-orange-ink",
+  green: "bg-accent-green-wash text-accent-green",
+  blue: "bg-accent-blue-wash text-accent-blue",
 } as const;
 
 const iconGroups = [
@@ -171,40 +171,60 @@ const utilityIcons = ["/images/calendar.svg", "/images/pdf-icon.svg"] as const;
 
 const colorRows = [
   {
-    name: "primary",
+    name: "green",
     colors: [
       { name: "primary", token: "--color-primary", hex: "#6D954B", swatch: "bg-primary" },
       { name: "primary-dark", token: "--color-primary-dark", hex: "#385D30", swatch: "bg-primary-dark" },
-      { name: "primary-light", token: "--color-primary-light", hex: "8% primary", swatch: "bg-primary-light ring-1 ring-border-green" },
-      { name: "primary-light-solid", token: "--color-primary-light-solid", hex: "#F3F6F0", swatch: "bg-primary-light-solid ring-1 ring-border-green" },
+      { name: "primary-wash", token: "--color-primary-wash", hex: "#F3F6F0", swatch: "bg-primary-wash ring-1 ring-border" },
+      { name: "primary-mist", token: "--color-primary-mist", hex: "#FBFCF9", swatch: "bg-primary-mist ring-1 ring-border" },
     ],
   },
   {
-    name: "secondary",
+    name: "gold",
     colors: [
       { name: "secondary", token: "--color-secondary", hex: "#E9B063", swatch: "bg-secondary" },
-      { name: "cream", token: "--color-cream", hex: "9% secondary", swatch: "bg-cream ring-1 ring-border-green" },
-      { name: "cream-solid", token: "--color-cream-solid", hex: "#F3DFC5", swatch: "bg-cream-solid ring-1 ring-border-green" },
+      { name: "accent-orange", token: "--color-accent-orange", hex: "= secondary", swatch: "bg-accent-orange" },
+      { name: "accent-orange-ink", token: "--color-accent-orange-ink", hex: "#BF5F00", swatch: "bg-accent-orange-ink" },
+      { name: "cream", token: "--color-cream", hex: "9% secondary", swatch: "bg-cream ring-1 ring-border" },
+      { name: "accent-orange-wash", token: "--color-accent-orange-wash", hex: "18% secondary", swatch: "bg-accent-orange-wash ring-1 ring-border" },
+      { name: "cream-strong", token: "--color-cream-strong", hex: "#F3DFC5", swatch: "bg-cream-strong ring-1 ring-border" },
     ],
   },
   {
     name: "accent",
     colors: [
       { name: "accent-pink", token: "--color-accent-pink", hex: "#F27A97", swatch: "bg-accent-pink" },
-      { name: "accent-green", token: "--color-accent-green", hex: "#6D954B", swatch: "bg-accent-green" },
+      { name: "accent-pink-wash", token: "--color-accent-pink-wash", hex: "12% pink", swatch: "bg-accent-pink-wash ring-1 ring-border" },
+      { name: "accent-green", token: "--color-accent-green", hex: "= primary", swatch: "bg-accent-green" },
+      { name: "accent-green-wash", token: "--color-accent-green-wash", hex: "#F0F4ED", swatch: "bg-accent-green-wash ring-1 ring-border" },
       { name: "accent-blue", token: "--color-accent-blue", hex: "#476ABF", swatch: "bg-accent-blue" },
-      { name: "status-red", token: "--color-status-red", hex: "#C1443E", swatch: "bg-status-red" },
+      { name: "accent-blue-wash", token: "--color-accent-blue-wash", hex: "#EDF0F9", swatch: "bg-accent-blue-wash ring-1 ring-border" },
+      { name: "accent-blue-solid", token: "--color-accent-blue-solid", hex: "8% blue", swatch: "bg-accent-blue-solid ring-1 ring-border" },
     ],
   },
   {
-    name: "wash",
+    name: "status",
     colors: [
-      { name: "status-red-light", token: "--color-status-red-light", hex: "12% status-red", swatch: "bg-status-red-light ring-1 ring-border-green" },
-      { name: "accent-green-light", token: "--color-accent-green-light", hex: "10% primary", swatch: "bg-accent-green-light ring-1 ring-border-green" },
-      { name: "accent-pink-light", token: "--color-accent-pink-light", hex: "10% accent-pink", swatch: "bg-accent-pink-light ring-1 ring-border-green" },
-      { name: "accent-blue-light", token: "--color-accent-blue-light", hex: "10% accent-blue", swatch: "bg-accent-blue-light ring-1 ring-border-green" },
-      { name: "border-green", token: "--color-border-green", hex: "20% primary", swatch: "bg-border-green ring-1 ring-border-green" },
-      { name: "footer-text", token: "--color-footer-text", hex: "#E6EBE6", swatch: "bg-footer-text ring-1 ring-border-green" },
+      { name: "status-red", token: "--color-status-red", hex: "#C1443E", swatch: "bg-status-red" },
+      { name: "status-red-wash", token: "--color-status-red-wash", hex: "#F8E9E8", swatch: "bg-status-red-wash ring-1 ring-border" },
+    ],
+  },
+  {
+    name: "traffic",
+    colors: [
+      { name: "traffic-red", token: "--color-traffic-red", hex: "#F2C7C7", swatch: "bg-traffic-red ring-1 ring-border" },
+      { name: "traffic-red-active", token: "--color-traffic-red-active", hex: "18% status-red", swatch: "bg-traffic-red-active ring-1 ring-border" },
+      { name: "traffic-orange", token: "--color-traffic-orange", hex: "#F4E3CA", swatch: "bg-traffic-orange ring-1 ring-border" },
+      { name: "traffic-green", token: "--color-traffic-green", hex: "#D7E3CA", swatch: "bg-traffic-green ring-1 ring-border" },
+      { name: "traffic-green-active", token: "--color-traffic-green-active", hex: "18% primary", swatch: "bg-traffic-green-active ring-1 ring-border" },
+    ],
+  },
+  {
+    name: "chrome",
+    colors: [
+      { name: "border", token: "--color-border", hex: "#E2EADB", swatch: "bg-border ring-1 ring-border" },
+      { name: "border-subtle", token: "--color-border-subtle", hex: "#F6F9F4", swatch: "bg-border-subtle ring-1 ring-border" },
+      { name: "footer-text", token: "--color-footer-text", hex: "#E6EBE6", swatch: "bg-footer-text ring-1 ring-border" },
     ],
   },
 ] as const;
@@ -264,7 +284,7 @@ export default function DesignSystemPage() {
       <Header variant="framed" />
 
       <div className="mx-auto w-full max-w-[1800px] px-page md:flex md:items-start md:gap-10 lg:gap-16 lg:px-8">
-        <aside className="shrink-0 border-b border-border-green py-8 md:sticky md:top-28 md:w-48 md:self-start md:border-b-0 md:py-section-quiet lg:w-56">
+        <aside className="shrink-0 border-b border-border py-8 md:sticky md:top-28 md:w-48 md:self-start md:border-b-0 md:py-section-quiet lg:w-56">
           <Heading as="p" size="lg">
             Дизайн система
           </Heading>
@@ -321,7 +341,7 @@ export default function DesignSystemPage() {
         title="Типография"
         lead="ADYS — medium за дисплеи, bold за заглавия."
       >
-        <div className="flex flex-col divide-y divide-border-green border-y border-border-green">
+        <div className="flex flex-col divide-y divide-border border-y border-border">
           <TypeRow
             name="DisplayHero"
             size="clamp(2.5rem, 6.4vw, 88px)"
@@ -540,7 +560,7 @@ export default function DesignSystemPage() {
                 return (
                 <li key={index}>
                   <div
-                    className={`relative aspect-square ring-1 ring-border-green ${step.wash} [--news-inset:14%] [--news-shevitsa:34%] [--news-shevitsa-ink:0.7]`}
+                    className={`relative aspect-square ring-1 ring-border ${step.wash} [--news-inset:14%] [--news-shevitsa:34%] [--news-shevitsa-ink:0.7]`}
                   >
                     <ShevitsaMark index={index} tone={step.shevitsa} />
                   </div>
@@ -587,7 +607,7 @@ export default function DesignSystemPage() {
             <ul className={`mt-6 grid max-w-xl grid-cols-3 ${cardGapCompactClass}`}>
               {tipIconHovers.map((step, index) => (
                 <li key={step.name}>
-                  <div className="relative aspect-square bg-white ring-1 ring-border-green">
+                  <div className="relative aspect-square bg-white ring-1 ring-border">
                     <InfoMark
                       className={`absolute top-[14%] right-[14%] h-[34%] w-[34%] rotate-180 ${step.swatch}`}
                     />
@@ -714,7 +734,7 @@ export default function DesignSystemPage() {
               href={associationDemo.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`directory-row group ${cardSurfaceClass} mt-6 flex items-center gap-cluster border-y border-border-green px-directory-inset py-cluster outline-none`}
+              className={`directory-row group ${cardSurfaceClass} mt-6 flex items-center gap-cluster border-y border-border px-directory-inset py-cluster outline-none`}
             >
               <span className="flex w-[length:var(--size-mark)] shrink-0 items-center justify-center">
                 <ShevitsaMark index={0} className="relative shrink-0" />
@@ -743,7 +763,7 @@ export default function DesignSystemPage() {
             <ul className={`mt-6 grid max-w-xl grid-cols-4 ${cardGapCompactClass}`}>
               {shevitsaTones.map((tone, index) => (
                 <li key={tone}>
-                  <div className="relative flex aspect-square items-center justify-center bg-cream ring-1 ring-border-green [--news-shevitsa:46%] [--news-shevitsa-ink:0.7]">
+                  <div className="relative flex aspect-square items-center justify-center bg-cream ring-1 ring-border [--news-shevitsa:46%] [--news-shevitsa-ink:0.7]">
                     <ShevitsaMark
                       index={index}
                       tone={tone}

@@ -30,7 +30,7 @@ export function useContact() {
 }
 
 const inputClassName =
-  "w-full border-[1.5px] border-border-green bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
+  "w-full border-[1.5px] border-border bg-white px-4 py-3 text-base text-primary-dark outline-none transition-colors focus:border-primary";
 
 function ContactFormModal({ onClose }: { onClose: () => void }) {
   const titleId = useId();
@@ -97,7 +97,7 @@ function ContactFormModal({ onClose }: { onClose: () => void }) {
 
           {sent ? (
             <div className="flex flex-col gap-6">
-              <p className="bg-primary-light-solid px-5 py-4 text-base font-bold leading-[1.4] text-primary-dark">
+              <p className="bg-primary-wash px-5 py-4 text-base font-bold leading-[1.4] text-primary-dark">
                 Благодарим! Съобщението е записано — ще се свържем скоро.
               </p>
               <Button size="l" showArrow={false} className="w-full" onClick={onClose}>
