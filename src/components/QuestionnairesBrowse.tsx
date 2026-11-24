@@ -151,7 +151,7 @@ export function QuestionnairesBrowse({
 
                   <Button
                     href={categoryHref(category)}
-                    className="mt-auto w-fit"
+                    className="mt-auto max-md:w-full md:w-fit"
                     size="l"
                     hoverGroup={false}
                   >
@@ -220,7 +220,7 @@ export function QuestionnairesBrowse({
                   </Body>
                 </div>
                 <Button
-                  className="mt-auto w-fit"
+                  className="mt-auto max-md:w-full md:w-fit"
                   size="l"
                   interactive={false}
                   hoverGroup={false}

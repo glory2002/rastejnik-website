@@ -25,7 +25,7 @@ const MARKS = [
   {
     pair: 0,
     place:
-      "absolute top-[42%] right-[-14%] md:top-[40%] md:right-[-8%] lg:top-[38%] lg:right-[-4%]",
+      "absolute top-[42%] right-[16%] sm:right-[-14%] md:top-[40%] md:right-[-8%] lg:top-[38%] lg:right-[-4%]",
     size: "w-[min(22vw,9.5rem)] md:w-[min(18vw,13rem)] lg:w-[min(20vw,15.5rem)]",
     dx: "2.25rem",
     dy: "0px",
@@ -124,7 +124,7 @@ export function GoalShevitsaField() {
     <div
       ref={ref}
       aria-hidden
-      className="shevitsa-cta-scatter shevitsa-cluster pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[min(48%,28rem)] sm:block md:w-[min(52%,34rem)] lg:w-[min(54%,36rem)]"
+      className="shevitsa-cta-scatter shevitsa-cluster pointer-events-none absolute inset-y-0 right-0 z-[1] w-[min(44%,11.5rem)] translate-x-[26%] sm:w-[min(48%,28rem)] sm:translate-x-0 md:w-[min(52%,34rem)] lg:w-[min(54%,36rem)]"
     >
       {MARKS.map((mark, index) => (
         <span

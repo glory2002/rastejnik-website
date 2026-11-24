@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/Header";
+import { MobileNav } from "@/components/MobileNav";
 import { ProfileMenu } from "@/components/ProfileMenu";
 import { Button } from "@/components/ui/Button";
 import { FullWidth } from "@/components/ui/Container";
@@ -21,6 +22,8 @@ export function DashboardTopBar() {
   const loggedIn = useMockAuth();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [barHeight, setBarHeight] = useState(52);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -35,8 +38,23 @@ export function DashboardTopBar() {
     setMenuOpen(false);
   }
 
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const sync = () => setBarHeight(el.offsetHeight);
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <header className="relative z-50 w-full">
+    <header
+      className={`z-50 w-full ${
+        menuOpen ? "fixed inset-x-0 top-0 bg-white" : "relative"
+      }`}
+    >
+      <div ref={barRef} className="relative z-50">
       <FullWidth className="flex items-center justify-between gap-3 py-3">
         <Link href="/" aria-label="Растежник начало" className="min-w-0 shrink">
           <Logo variant="header" tone="green" />
@@ -99,73 +117,20 @@ export function DashboardTopBar() {
           </span>
         </button>
       </FullWidth>
+      </div>
 
       <div
-        id="dashboard-mobile-nav"
-        className={`md:hidden ${
-          menuOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
+        className="md:hidden"
         aria-hidden={!menuOpen}
         inert={!menuOpen ? true : undefined}
       >
-        <button
-          type="button"
-          aria-label="Затвори менюто"
-          className={`fixed inset-0 z-40 bg-primary-dark/25 transition-opacity duration-200 ${
-            menuOpen ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={closeMenu}
+        <MobileNav
+          id="dashboard-mobile-nav"
+          open={menuOpen}
+          onClose={closeMenu}
+          loggedIn={loggedIn}
+          barHeight={barHeight}
         />
-        <nav
-          className={`absolute inset-x-0 top-full z-50 border-t border-border-green bg-white px-2.5 py-6 shadow-[0_16px_40px_rgba(31,66,35,0.12)] transition-[opacity,transform] duration-200 md:px-4 ${
-            menuOpen
-              ? "translate-y-0 opacity-100"
-              : "-translate-y-2 opacity-0"
-          }`}
-        >
-          <ul className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  onClick={closeMenu}
-                  className="block px-2 py-3 text-primary transition-opacity hover:opacity-80"
-                >
-                  <NavText tone="inherit">{link.label}</NavText>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 flex flex-col gap-3 border-t border-border-green pt-5 sm:flex-row">
-            {loggedIn ? (
-              <div onClick={closeMenu}>
-                <ProfileMenu />
-              </div>
-            ) : (
-              <>
-                <Button
-                  showArrow={false}
-                  className="w-full sm:w-auto"
-                  onClick={() => {
-                    closeMenu();
-                    login();
-                    router.push("/dashboard");
-                  }}
-                >
-                  Вход
-                </Button>
-                <Button
-                  showArrow={false}
-                  href="/questionnaires"
-                  className="w-full sm:w-auto"
-                  onClick={closeMenu}
-                >
-                  Регистрация
-                </Button>
-              </>
-            )}
-          </div>
-        </nav>
       </div>
     </header>
   );

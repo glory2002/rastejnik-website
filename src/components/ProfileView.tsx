@@ -69,6 +69,7 @@ export function ProfileView() {
         </Body>
         <Button
           size="l"
+          className="max-md:w-full"
           onClick={() => {
             login();
             router.refresh();
@@ -164,8 +165,8 @@ export function ProfileView() {
         </p>
       ) : null}
 
-      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Button type="submit" size="l" showArrow={false}>
+      <div className="flex w-full flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
+        <Button type="submit" size="l" showArrow={false} className="max-md:w-full">
           Запази промените
         </Button>
         <Action

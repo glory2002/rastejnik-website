@@ -29,12 +29,12 @@ export function FaqSection() {
               </Lead>
             </Reveal>
 
-            <Reveal delay={220}>
+            <Reveal delay={220} className="w-full md:w-auto">
               <Button
                 href="/faq"
                 variant="secondary"
                 size="l"
-                className="mt-cluster w-fit max-w-full"
+                className="mt-cluster max-w-full max-md:w-full md:w-fit"
               >
                 Разгледай всички въпроси
               </Button>

@@ -562,7 +562,7 @@ export function QuestionnaireFlow({
           />
         </div>
 
-        <Button size="l" className="self-center" onClick={() => setStage("child")}>
+        <Button size="l" className="max-md:w-full md:self-center" onClick={() => setStage("child")}>
           Следваща стъпка
         </Button>
       </OnboardStepShell>
@@ -618,7 +618,7 @@ export function QuestionnaireFlow({
           />
         </div>
 
-        <Button size="l" className="self-center" onClick={finishOnboarding}>
+        <Button size="l" className="max-md:w-full md:self-center" onClick={finishOnboarding}>
           Запази
         </Button>
       </OnboardStepShell>
@@ -741,7 +741,7 @@ export function QuestionnaireFlow({
         )}
 
               <Reveal delay={220}>
-                <Button href={backHref} size="l" className="mt-2">
+                <Button href={backHref} size="l" className="mt-2 max-md:w-full">
                   {backLabel}
                 </Button>
               </Reveal>

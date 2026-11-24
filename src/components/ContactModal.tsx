@@ -100,7 +100,7 @@ function ContactFormModal({ onClose }: { onClose: () => void }) {
               <p className="bg-primary-light-solid px-5 py-4 text-base font-bold leading-[1.4] text-primary-dark">
                 Благодарим! Съобщението е записано — ще се свържем скоро.
               </p>
-              <Button size="l" showArrow={false} onClick={onClose}>
+              <Button size="l" showArrow={false} className="w-full" onClick={onClose}>
                 Затвори
               </Button>
             </div>

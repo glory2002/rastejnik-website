@@ -222,66 +222,73 @@ function ChildTabs({
   onEditChild: () => void;
 }) {
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {childList.map((child) => {
-        const isActive = child.id === activeId;
-        const accentHoverClasses =
-          child.gender === "girl"
-            ? "hover:border-accent-pink hover:text-accent-pink"
-            : "hover:border-accent-blue hover:text-accent-blue";
-        const activeColorClasses =
-          child.gender === "girl"
-            ? "border-accent-pink bg-white text-accent-pink"
-            : "border-accent-blue bg-white text-accent-blue";
-        const Avatar = child.gender === "girl" ? GirlAvatar : BoyAvatar;
-        return (
-          <div
-            key={child.id}
-            className={`flex items-center rounded-full border-[1.5px] transition-colors ${
-              isActive
-                ? activeColorClasses
-                : `border-border-green bg-white text-primary-dark ${accentHoverClasses}`
-            }`}
-          >
-            <button
-              type="button"
-              onClick={() => onSelect(child.id)}
-              className="group flex items-center gap-2.5 py-2.5 pl-3 pr-1.5"
-            >
-              <Avatar className="baby-avatar-blink h-12 w-12 shrink-0" />
-              <span className="flex flex-col items-start leading-tight">
-                <Heading as="span" size="sm" tone="inherit">
-                  {child.name}
-                </Heading>
-                <Action as="span" tone="inherit" className="font-medium normal-case opacity-70">
-                  {child.ageLabel}
-                </Action>
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={onEditChild}
-              tabIndex={isActive ? 0 : -1}
-              aria-hidden={!isActive}
-              aria-label={`Редактирай ${child.name}`}
-              className={`mr-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-70 ${
-                isActive ? "opacity-100" : "invisible pointer-events-none"
-              }`}
-            >
-              <PencilIcon className="h-[18px] w-[18px]" />
-            </button>
-          </div>
-        );
-      })}
+    <div className="flex flex-col max-md:gap-4">
+      <Heading as="h2" size="sm" className="md:hidden">
+        Моите деца
+      </Heading>
+      <div className="flex flex-wrap items-center gap-3 max-md:flex-col max-md:items-stretch max-md:gap-0">
+        <div className="contents max-md:flex max-md:w-full max-md:flex-col max-md:gap-3">
+          {childList.map((child) => {
+            const isActive = child.id === activeId;
+            const accentHoverClasses =
+              child.gender === "girl"
+                ? "hover:border-accent-pink hover:text-accent-pink"
+                : "hover:border-accent-blue hover:text-accent-blue";
+            const activeColorClasses =
+              child.gender === "girl"
+                ? "border-accent-pink bg-white text-accent-pink"
+                : "border-accent-blue bg-white text-accent-blue";
+            const Avatar = child.gender === "girl" ? GirlAvatar : BoyAvatar;
+            return (
+              <div
+                key={child.id}
+                className={`flex items-center rounded-full border-[1.5px] transition-colors max-md:w-full ${
+                  isActive
+                    ? activeColorClasses
+                    : `border-border-green bg-white text-primary-dark ${accentHoverClasses}`
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelect(child.id)}
+                  className="group flex min-w-0 items-center gap-2.5 py-1 pl-2.5 pr-1.5 max-md:flex-1 md:py-2.5 md:pl-3"
+                >
+                  <Avatar className="baby-avatar-blink h-10 w-10 shrink-0 md:h-12 md:w-12" />
+                  <span className="flex min-w-0 flex-col items-start leading-tight">
+                    <Heading as="span" size="sm" tone="inherit">
+                      {child.name}
+                    </Heading>
+                    <Action as="span" tone="inherit" className="font-medium normal-case opacity-70">
+                      {child.ageLabel}
+                    </Action>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={onEditChild}
+                  tabIndex={isActive ? 0 : -1}
+                  aria-hidden={!isActive}
+                  aria-label={`Редактирай ${child.name}`}
+                  className={`mr-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-70 ${
+                    isActive ? "opacity-100" : "invisible pointer-events-none"
+                  }`}
+                >
+                  <PencilIcon className="h-[18px] w-[18px]" />
+                </button>
+              </div>
+            );
+          })}
+        </div>
 
-      <Button
-        size="l"
-        icon="plus"
-        className="w-full sm:ml-auto sm:w-auto"
-        onClick={onAddChild}
-      >
-        Добави дете
-      </Button>
+        <Button
+          size="l"
+          icon="plus"
+          className="w-full max-md:mt-5 max-md:h-14! max-md:py-2! md:ml-auto md:w-auto"
+          onClick={onAddChild}
+        >
+          Добави дете
+        </Button>
+      </div>
     </div>
   );
 }
@@ -709,6 +716,7 @@ export function ResultsTable({
 }) {
   const [openPending, setOpenPending] = useState<string | null>(null);
   const [guidance, setGuidance] = useState<GuidancePayload | null>(null);
+  const [columnIndex, setColumnIndex] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -768,7 +776,17 @@ export function ResultsTable({
     scrollRef.current?.scrollTo({ left: 0 });
     setOpenPending(null);
     setGuidance(null);
+    setColumnIndex(0);
   }, [resetKey]);
+
+  const activeColumn =
+    columnCount === 0 ? 0 : Math.min(columnIndex, columnCount - 1);
+
+  function showColumn(next: number) {
+    setColumnIndex(Math.min(Math.max(next, 0), Math.max(columnCount - 1, 0)));
+    setOpenPending(null);
+    setGuidance(null);
+  }
 
   function scrollByThumbDelta(clientX: number, startX: number, startScroll: number) {
     const track = trackRef.current;
@@ -818,8 +836,69 @@ export function ResultsTable({
   return (
     <>
       <div className="flex w-full flex-col gap-1.5">
+        <div className="border-[1.5px] border-border-green bg-white md:hidden">
+          <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center px-3 py-5">
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border-green bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
+              aria-label="Предишен период"
+              disabled={activeColumn === 0}
+              onClick={() => showColumn(activeColumn - 1)}
+            >
+              <ButtonArrowIcon className="h-[14px] w-[9px] -scale-x-100" />
+            </button>
+            <div
+              aria-live="polite"
+              className="px-3 text-center text-label font-bold text-primary"
+            >
+              {table.columns[activeColumn]}
+            </div>
+            <button
+              type="button"
+              className="flex h-11 w-11 items-center justify-center justify-self-end rounded-full border-[1.5px] border-border-green bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
+              aria-label="Следващ период"
+              disabled={activeColumn >= columnCount - 1}
+              onClick={() => showColumn(activeColumn + 1)}
+            >
+              <ButtonArrowIcon className="h-[14px] w-[9px]" />
+            </button>
+          </div>
+
+          {table.domains.map((domain, domainIndex) => {
+            const cell = table.rows[domain]?.[activeColumn];
+            if (!cell) return null;
+            const key = `${domain}-${activeColumn}`;
+            return (
+              <div
+                key={domain}
+                className={`flex min-h-[4.75rem] items-center justify-between gap-3 px-4 py-4 max-[22rem]:min-h-[6rem] ${
+                  domainIndex > 0 ? "border-t border-border-green/30" : ""
+                }`}
+              >
+                <div className="min-w-0 flex-1 text-left text-[16px] font-bold leading-[1.3] text-primary-dark">
+                  {domain}
+                </div>
+                <div className="shrink-0">
+                  <StatusCircle
+                    cell={cell}
+                    domain={domain}
+                    intervalLabel={table.columns[activeColumn]}
+                    pendingOpen={openPending === key}
+                    onTogglePending={() =>
+                      setOpenPending((current) =>
+                        current === key ? null : key,
+                      )
+                    }
+                    onOpenGuidance={setGuidance}
+                  />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
         <div
-          className={`relative border-[1.5px] border-border-green bg-white ${
+          className={`relative border-[1.5px] border-border-green bg-white max-md:hidden ${
             columnCount === 1 ? "w-max max-w-full" : "w-full"
           }`}
         >
@@ -991,7 +1070,7 @@ export function ResultsTable({
           aria-valuenow={showScrollbar ? Math.round(scrollMetrics.scrollLeft) : undefined}
           aria-valuemin={showScrollbar ? 0 : undefined}
           aria-valuemax={showScrollbar ? Math.round(maxScroll) : undefined}
-          className={`relative h-2 w-full ${
+          className={`relative h-2 w-full max-md:hidden ${
             showScrollbar
               ? "cursor-pointer bg-primary-light-solid"
               : "pointer-events-none bg-transparent"

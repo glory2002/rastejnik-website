@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoalShevitsaField } from "@/components/GoalShevitsaField";
 import { ListShevitsa } from "@/components/icons/ListShevitsa";
+import { ListingHero } from "@/components/ListingHero";
 import { Reveal } from "@/components/ui/Reveal";
 import {
   Body,
@@ -196,7 +197,7 @@ function TeamPanel() {
             <AboutSplitTitle>
               <Title>Кои сме ние?</Title>
               <div className="mt-6 flex items-center gap-3 sm:mt-8">
-                <Display as="span" weight="medium" className="leading-none">
+                <Display as="span" weight="medium" className="leading-none!">
                   08
                 </Display>
                 <Label as="p" tone="muted" className="max-w-[12rem] font-medium">
@@ -244,7 +245,7 @@ function TeamPanel() {
         </Container>
       </section>
 
-      <div className="w-full bg-cream px-2.5 md:px-4 lg:px-8">
+      <div className="w-full bg-cream px-page lg:px-8">
         <section
           id="nas-goal-section"
           className="relative w-full overflow-hidden bg-primary py-12 sm:py-16 md:py-28"
@@ -316,7 +317,7 @@ function PlatformPanel() {
                 За кого е предназначена тази платформа?
               </Title>
               <div className="mt-6 flex items-baseline gap-3 sm:mt-8">
-                <Display as="span" weight="medium" className="leading-none">
+                <Display as="span" weight="medium" className="leading-none!">
                   0–4
                 </Display>
                 <Meta as="span" className="normal-case tracking-normal">
@@ -464,8 +465,10 @@ export function AboutView() {
     <>
       <section className="relative w-full bg-cream pt-12 sm:pt-16 md:pt-28">
         <Container>
-          <div className="flex items-center gap-cluster" key={active}>
-            <Reveal>
+          <ListingHero
+            key={active}
+            title={title}
+            mark={
               <Image
                 src="/images/Za-nas.svg"
                 alt=""
@@ -473,18 +476,10 @@ export function AboutView() {
                 height={69}
                 className="h-[length:var(--size-mark)] w-auto shrink-0 object-contain"
               />
-            </Reveal>
-            <div className="min-w-0">
-              <Reveal delay={100}>
-                <Display>{title}</Display>
-              </Reveal>
-              <Reveal delay={220}>
-                <Lead className="mt-5 max-w-[540px] sm:mt-6">
-                  {lead}
-                </Lead>
-              </Reveal>
-            </div>
-          </div>
+            }
+          >
+            <Lead className="mt-4 max-w-hero-lead sm:mt-5">{lead}</Lead>
+          </ListingHero>
         </Container>
 
         <div

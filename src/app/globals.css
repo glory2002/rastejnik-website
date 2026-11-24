@@ -51,7 +51,10 @@
   --text-display-hero--line-height: 1;
   --text-title: clamp(1.75rem, 3vw, 2.5rem);
   --text-title--line-height: 1.08;
-  /* One size per role — no mobile/desktop pairs. */
+  /*
+   * One size per role from the tablet breakpoint up.
+   * Phones override these variables below 768px — see the mobile scale.
+   */
   --text-heading-sm: 1.375rem; /* 22px — subsection */
   --text-heading-sm--line-height: 1.2;
   --text-heading: 1.625rem; /* 26px — card title */
@@ -113,6 +116,8 @@
    * meta: date → title 16px · copy: title → excerpt 12–16px
    * action: excerpt → CTA 24–32px
    */
+  /* Page edge on phone and tablet. lg steps up to 2rem. */
+  --spacing-page: 1rem;
   --spacing-card-inset: 2rem;
   --spacing-card-inset-featured: 3.25rem;
   --spacing-directory-inset: 2.75rem;
@@ -156,6 +161,94 @@
   --text-action--line-height: 1.3;
   --text-nav: 1.3125rem; /* 21px */
   --text-nav--line-height: 1.3;
+}
+
+/*
+ * Phone type scale (below the md / 768px tablet breakpoint).
+ * Tailwind writes each text-* size as a literal, so the utilities
+ * themselves are overridden here. Tablet and desktop keep @theme.
+ * line-height stays overridable through --tw-leading.
+ *
+ * Ramp at a 390px phone:
+ * hero 32 · H1 29 · H2 24 · featured/H3-lg 22 · H3 20 · H4/lead 18
+ * body 17 · card/label 16 · action 15 · nav 18 · meta 13
+ * Large roles grow toward the tablet size so 767px does not cliff.
+ */
+@media (max-width: 767px) {
+  .text-display {
+    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2rem);
+    line-height: var(--tw-leading, 1.16);
+  }
+
+  .text-display-hero {
+    font-size: clamp(2rem, 1.35rem + 2.8vw, 2.75rem);
+    line-height: var(--tw-leading, 1.12);
+  }
+
+  .text-title {
+    font-size: clamp(1.5rem, 1.12rem + 1.55vw, 1.75rem);
+    line-height: var(--tw-leading, 1.22);
+  }
+
+  .text-heading-lg {
+    font-size: 1.375rem; /* 22px */
+    line-height: var(--tw-leading, 1.28);
+  }
+
+  .text-heading {
+    font-size: 1.25rem; /* 20px */
+    line-height: var(--tw-leading, 1.3);
+  }
+
+  .text-heading-sm {
+    font-size: 1.125rem; /* 18px */
+    line-height: var(--tw-leading, 1.35);
+  }
+
+  .text-heading-featured {
+    font-size: clamp(1.375rem, 1.1rem + 1.15vw, 1.625rem);
+    line-height: var(--tw-leading, 1.25);
+  }
+
+  .text-lead {
+    font-size: 1.125rem; /* 18px */
+    line-height: var(--tw-leading, 1.5);
+  }
+
+  .text-lead-hero {
+    font-size: 1.0625rem; /* 17px */
+    line-height: var(--tw-leading, 1.55);
+  }
+
+  .text-body {
+    font-size: 1.0625rem; /* 17px */
+    line-height: var(--tw-leading, 1.6);
+  }
+
+  .text-card-body {
+    font-size: 1rem; /* 16px */
+    line-height: var(--tw-leading, 1.55);
+  }
+
+  .text-label {
+    font-size: 1rem; /* 16px — same as inputs, so iOS does not zoom */
+    line-height: var(--tw-leading, 1.4);
+  }
+
+  .text-meta {
+    font-size: 0.8125rem; /* 13px */
+    line-height: var(--tw-leading, 1.4);
+  }
+
+  .text-action {
+    font-size: 0.9375rem; /* 15px */
+    line-height: var(--tw-leading, 1.35);
+  }
+
+  .text-nav {
+    font-size: 1.125rem; /* 18px */
+    line-height: var(--tw-leading, 1.45);
+  }
 }
 
 html {
@@ -3220,6 +3313,14 @@ input[type="month"]::-webkit-calendar-picker-indicator {
   .news-envelope--featured {
     --news-shevitsa: var(--size-news-shevitsa-featured-sm, 3.25rem);
     --news-shevitsa-spread: 0.52rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .news-envelope,
+  .news-envelope--featured {
+    --news-inset: 1.25rem;
+    min-height: 0;
   }
 }
 

@@ -263,7 +263,7 @@ export default function DesignSystemPage() {
     <main>
       <Header variant="framed" />
 
-      <div className="mx-auto w-full max-w-[1800px] px-2.5 md:flex md:items-start md:gap-10 md:px-4 lg:gap-16 lg:px-8">
+      <div className="mx-auto w-full max-w-[1800px] px-page md:flex md:items-start md:gap-10 lg:gap-16 lg:px-8">
         <aside className="shrink-0 border-b border-border-green py-8 md:sticky md:top-28 md:w-48 md:self-start md:border-b-0 md:py-section-quiet lg:w-56">
           <Heading as="p" size="lg">
             Дизайн система

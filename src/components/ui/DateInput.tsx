@@ -296,7 +296,7 @@ export function DateInput({
                   {WEEKDAYS.map((day) => (
                     <span
                       key={day}
-                      className="py-1 text-center text-[0.7rem] font-bold uppercase tracking-[0.04em] text-primary/70"
+                      className="py-1 text-center text-[0.75rem] font-bold uppercase tracking-[0.04em] text-primary/70 md:text-[0.7rem]"
                     >
                       {day}
                     </span>

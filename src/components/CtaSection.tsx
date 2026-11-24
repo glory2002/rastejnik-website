@@ -5,15 +5,20 @@ import { Display } from "@/components/ui/Typography";
 
 export function CtaSection() {
   return (
-    <div className="w-full bg-cream px-2.5 md:px-4 lg:px-8">
+    <div className="w-full bg-cream px-page lg:px-8">
       <section
         id="cta-section"
-        className="relative w-full overflow-hidden bg-primary py-section-emphasis"
+        className="relative w-full overflow-hidden bg-primary py-8 sm:py-section-emphasis"
       >
-        <CtaShevitsa />
-        <Container className="relative z-20">
+        <CtaShevitsa mobile="beside" />
+        <Container className="relative z-20 max-sm:px-4">
           <Reveal className="max-w-[950px] text-left">
-            <Display as="p" weight="medium" tone="white">
+            <Display
+              as="p"
+              weight="medium"
+              tone="white"
+              className="max-sm:text-[1.625rem]! max-sm:leading-[1.28]!"
+            >
               Развитието не е състезание. Растежник помага да го наблюдавате, а
               не да го сравнявате.
             </Display>

@@ -67,40 +67,39 @@ export function FeaturesSection() {
             <Reveal key={feature.title} delay={index * 90}>
               <Link
               href={feature.href}
-              className={`group ${cardSurfaceClass} relative flex h-full flex-col gap-cluster bg-cream p-cluster outline-none transition-colors ${motion} hover:bg-white focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary`}
+              className={`group ${cardSurfaceClass} relative flex flex-col gap-stack bg-white p-stack outline-none transition-colors ${motion} md:bg-cream md:hover:bg-white md:focus-visible:bg-white focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary md:h-full md:p-cluster`}
             >
-              <div className="relative flex aspect-mark size-mark shrink-0 items-center justify-center overflow-visible">
-                <div
-                  className={`origin-center scale-mark transition-transform ${motion} group-hover:scale-mark-hover group-focus-visible:scale-mark-hover`}
-                >
-                  <Image
-                    src={feature.icon}
-                    alt=""
-                    width={feature.iconWidth}
-                    height={feature.iconHeight}
-                    className="size-mark object-contain object-center"
-                  />
+              <div className="flex items-center gap-3 md:flex-col md:items-stretch md:gap-cluster">
+                <div className="relative flex size-12 shrink-0 items-center justify-center overflow-visible md:aspect-mark md:size-mark">
+                  <div
+                    className={`origin-center scale-mark transition-transform ${motion} group-hover:scale-mark-hover group-focus-visible:scale-mark-hover`}
+                  >
+                    <Image
+                      src={feature.icon}
+                      alt=""
+                      width={feature.iconWidth}
+                      height={feature.iconHeight}
+                      className="size-12 object-contain object-center md:size-mark"
+                    />
+                  </div>
                 </div>
+                <Heading size="lg" className="text-balance">
+                  {feature.title}
+                </Heading>
               </div>
 
-              <div className="flex min-h-0 flex-1 flex-col">
-                <div className="flex flex-col gap-stack">
-                  <Heading size="lg" className="text-balance">
-                    {feature.title}
-                  </Heading>
-                  <Body
-                    size="card"
-                    tone="primary"
-                    className={`feature-copy transition-colors ${motion}`}
-                  >
-                    {feature.description}
-                  </Body>
-                </div>
-
+              <div className="flex min-h-0 flex-1 flex-col gap-stack md:gap-0">
+                <Body
+                  size="card"
+                  tone="primary"
+                  className={`feature-copy transition-colors ${motion}`}
+                >
+                  {feature.description}
+                </Body>
                 <LinkButton
                   interactive={false}
                   hoverGroup={false}
-                  className="mt-auto w-fit pt-cluster"
+                  className="w-fit md:mt-auto md:pt-cluster"
                 >
                   {feature.cta}
                 </LinkButton>

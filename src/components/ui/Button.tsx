@@ -123,7 +123,7 @@ export function Button({
       ? "min-h-[56px] gap-2 px-5 py-3.5 sm:h-[73px] sm:gap-2.5 sm:px-8 sm:py-5"
       : size === "l"
         ? "h-[56px] gap-2 px-5 py-3.5 sm:px-6"
-        : "h-10 gap-1.5 px-3.5";
+        : "h-11 gap-1.5 px-3.5 md:h-10";
 
   const icon =
     iconProp ?? (iconSide === "left" ? "back" : "arrow");

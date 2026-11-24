@@ -30,7 +30,7 @@ export function TipCard({
   return (
     <Link
       href={href}
-      className={`group ${cardSurfaceClass} flex h-full min-h-[280px] flex-col bg-white p-6 transition-colors duration-200 ease-out sm:min-h-[320px] sm:p-8 lg:min-h-[360px]`}
+      className={`group ${cardSurfaceClass} flex h-full flex-col bg-white p-6 transition-colors duration-200 ease-out sm:min-h-[320px] sm:p-8 lg:min-h-[360px]`}
     >
       <InfoMark
         className={`mb-5 h-9 w-9 shrink-0 origin-center rotate-180 scale-100 text-secondary transition-[scale,color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-110 sm:mb-6 ${iconHover}`}

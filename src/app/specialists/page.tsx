@@ -24,7 +24,7 @@ const listingRailClass =
 
 export default function SpecialistsPage() {
   return (
-    <main className="relative bg-cream [--listing-rail:4.75rem] sm:[--listing-rail:calc(var(--size-mark)*127.56/109.44)]">
+    <main className="relative bg-cream [--listing-rail:3rem] sm:[--listing-rail:calc(var(--size-mark)*127.56/109.44)]">
       <Header variant="framed" />
 
       <section className="relative z-10 w-full py-12 sm:py-16 md:py-24">
@@ -67,7 +67,7 @@ export default function SpecialistsPage() {
                   href={association.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`directory-row group ${cardSurfaceClass} flex items-center gap-cluster py-cluster outline-none sm:px-directory-inset`}
+                  className={`directory-row group ${cardSurfaceClass} flex items-center gap-stack py-stack outline-none sm:gap-cluster sm:px-directory-inset sm:py-cluster`}
                 >
                   <span className={listingRailClass}>
                     <ShevitsaMark index={index} className="relative shrink-0" />

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { MobileNav } from "@/components/MobileNav";
 import { ProfileMenu } from "@/components/ProfileMenu";
 import { login, useMockAuth } from "@/lib/authMock";
 import { Button } from "./ui/Button";
@@ -138,7 +139,9 @@ export function Header({
   const [elevated, setElevated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const [barHeight, setBarHeight] = useState(52);
   const headerRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isStatic) return;
@@ -150,6 +153,16 @@ export function Header({
     observer.observe(el);
     return () => observer.disconnect();
   }, [isStatic]);
+
+  useEffect(() => {
+    const el = barRef.current;
+    if (!el) return;
+    const sync = () => setBarHeight(el.offsetHeight);
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -248,11 +261,12 @@ export function Header({
           className={`pointer-events-none absolute inset-0 -z-10 ${headerWash}`}
         />
       ) : null}
-      <FullWidth className="relative flex items-center justify-between gap-3 py-3">
+      <div ref={barRef} className="relative z-50">
+      <FullWidth className="relative flex items-center justify-between gap-3 py-1 md:py-3">
         <Link
           href="/"
           aria-label="Растежник начало"
-          className="min-w-0 shrink"
+          className="inline-flex min-h-11 min-w-0 shrink items-center md:inline md:min-h-0"
           scroll={pathname !== "/"}
         >
           <Logo variant="header" tone={logoTone} />
@@ -317,74 +331,20 @@ export function Header({
           </span>
         </button>
       </FullWidth>
+      </div>
 
       <div
-        id="mobile-nav"
-        className={`md:hidden ${
-          menuOpen ? "pointer-events-auto" : "pointer-events-none"
-        }`}
+        className="md:hidden"
         aria-hidden={!menuOpen}
         inert={!menuOpen ? true : undefined}
       >
-        <button
-          type="button"
-          aria-label="Затвори менюто"
-          className={`fixed inset-0 z-40 bg-primary-dark/25 transition-opacity duration-200 ${
-            menuOpen ? "opacity-100" : "opacity-0"
-          }`}
-          onClick={closeMenu}
+        <MobileNav
+          id="mobile-nav"
+          open={menuOpen}
+          onClose={closeMenu}
+          loggedIn={loggedIn}
+          barHeight={barHeight}
         />
-        <nav
-          className={`absolute inset-x-0 top-full z-50 border-t border-border-green bg-white px-2.5 py-6 shadow-[0_16px_40px_rgba(31,66,35,0.12)] transition-[opacity,transform] duration-200 md:px-4 lg:px-8 ${
-            menuOpen
-              ? "translate-y-0 opacity-100"
-              : "-translate-y-2 opacity-0"
-          }`}
-        >
-          <ul className="flex flex-col gap-1">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  scroll={pathname !== link.href}
-                  onClick={closeMenu}
-                  className="block px-2 py-3 text-primary transition-opacity hover:opacity-80"
-                >
-                  <NavText tone="inherit">{link.label}</NavText>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 flex flex-col gap-3 border-t border-border-green pt-5 sm:flex-row">
-            {loggedIn ? (
-              <div onClick={closeMenu}>
-                <ProfileMenu />
-              </div>
-            ) : (
-              <>
-                <Button
-                  showArrow={false}
-                  className="w-full sm:w-auto"
-                  onClick={() => {
-                    closeMenu();
-                    login();
-                    router.push("/dashboard");
-                  }}
-                >
-                  Вход
-                </Button>
-                <Button
-                  showArrow={false}
-                  href="/questionnaires"
-                  className="w-full sm:w-auto"
-                  onClick={closeMenu}
-                >
-                  Регистрация
-                </Button>
-              </>
-            )}
-          </div>
-        </nav>
       </div>
     </header>
       {isStatic ? (

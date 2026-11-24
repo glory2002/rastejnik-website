@@ -99,7 +99,7 @@ export function FaqList({ items, highlightQuery = "" }: FaqListProps) {
               className="flex w-full items-start gap-3 px-4 py-5 text-left md:gap-3.5 md:py-6"
             >
               <FaqToggleIcon isOpen={isOpen} />
-              <Heading className="flex-1">
+              <Heading className="flex-1 text-balance md:text-wrap">
                 <HighlightedText text={item.question} query={highlightQuery} />
               </Heading>
             </button>

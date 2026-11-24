@@ -36,7 +36,9 @@ export function Display<T extends ElementType = "h1">({
     <Tag
       className={cx(
         "text-display",
-        weight === "medium" ? "font-medium leading-[1.04]" : "font-bold",
+        weight === "medium"
+          ? "font-medium leading-[1.04] max-md:leading-[1.16]"
+          : "font-bold",
         toneClass[tone],
         className,
       )}

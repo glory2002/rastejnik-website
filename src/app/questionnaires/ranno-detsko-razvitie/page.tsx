@@ -76,7 +76,7 @@ export default function EarlyChildhoodCategoryPage() {
                     </Body>
                   </div>
                   <Button
-                    className="mt-auto w-fit"
+                    className="mt-auto max-md:w-full md:w-fit"
                     size="l"
                     interactive={false}
                   >

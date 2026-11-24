@@ -119,7 +119,7 @@ export default async function AgeQuestionnairePage({
                 >
                 <Link
                   href={`/questionnaires/ranno-detsko-razvitie/${sub.slug}/${interval.slug}`}
-                  className={`group ${cardSurfaceClass} relative flex h-full flex-col items-center justify-center gap-4 bg-cream p-6 text-center transition-colors duration-200 ease-out hover:bg-white aspect-square ${
+                  className={`group ${cardSurfaceClass} relative flex h-full flex-col items-center justify-center gap-4 bg-cream p-6 text-center transition-colors duration-200 ease-out hover:bg-white aspect-square max-md:aspect-auto ${
                     stretchCards
                       ? "md:aspect-auto md:h-[calc((100cqw-2*var(--spacing-card-compact))/3)] lg:h-[calc((100cqw-3*var(--spacing-card-compact))/4)]"
                       : ""

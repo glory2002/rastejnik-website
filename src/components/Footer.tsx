@@ -22,13 +22,16 @@ const legalItems = [
   { label: "Бисквитки", href: "/cookies" },
 ];
 
+const footerLinkClass =
+  "inline-flex min-h-11 items-center text-footer-text transition-opacity hover:opacity-80 md:inline md:min-h-0";
+
 export function Footer() {
   return (
     <footer className="w-full bg-primary-dark">
       <FullWidth className="pt-section-quiet pb-cluster">
         <Reveal className="flex flex-col gap-block lg:flex-row lg:justify-between">
           <div className="max-w-[400px]">
-            <Link href="/" aria-label="Растежник начало" className="inline-block">
+            <Link href="/" aria-label="Растежник начало" className="inline-flex min-h-11 items-center md:inline md:min-h-0">
               <Logo variant="footer" />
             </Link>
             <p className="mt-stack text-base leading-[1.4] text-footer-text">
@@ -39,13 +42,13 @@ export function Footer() {
 
           <div className="flex flex-wrap gap-x-12 gap-y-10 sm:gap-16 lg:gap-30">
             <div>
-              <h3 className="text-lg font-bold text-white">Платформа</h3>
-              <ul className="mt-cluster flex flex-col gap-3">
+              <h3 className="text-lg font-bold text-white max-md:leading-[1.3]">Платформа</h3>
+              <ul className="mt-cluster flex flex-col gap-1 md:gap-3">
                 {platformItems.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-base text-footer-text transition-opacity hover:opacity-80"
+                      className={`text-base ${footerLinkClass}`}
                     >
                       {item.label}
                     </Link>
@@ -55,20 +58,20 @@ export function Footer() {
             </div>
 
             <div>
-              <h3 className="text-lg font-bold text-white">За Растежник</h3>
-              <ul className="mt-cluster flex flex-col gap-3">
+              <h3 className="text-lg font-bold text-white max-md:leading-[1.3]">За Растежник</h3>
+              <ul className="mt-cluster flex flex-col gap-1 md:gap-3">
                 {aboutItems.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-base text-footer-text transition-opacity hover:opacity-80"
+                      className={`text-base ${footerLinkClass}`}
                     >
                       {item.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <ContactTrigger className="text-left text-base text-footer-text transition-opacity hover:opacity-80">
+                  <ContactTrigger className={`text-left text-base ${footerLinkClass}`}>
                     Контакти
                   </ContactTrigger>
                 </li>
@@ -86,7 +89,7 @@ export function Footer() {
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className="text-sm text-footer-text transition-opacity hover:opacity-80"
+                  className={`text-sm ${footerLinkClass}`}
                 >
                   {item.label}
                 </Link>

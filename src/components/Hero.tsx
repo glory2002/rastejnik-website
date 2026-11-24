@@ -12,7 +12,7 @@ export function Hero() {
     <section className="relative w-full">
       <Header variant="framed" />
 
-      <div className="bg-cream px-2.5 pb-1.5 md:px-4 md:pb-2.5 lg:px-8 lg:pb-3.5">
+      <div className="bg-cream px-page pb-1.5 md:pb-2.5 lg:px-8 lg:pb-3.5">
         <div className="relative h-hero min-h-hero w-full overflow-hidden sm:min-h-hero-sm md:min-h-hero-md">
           <div className="absolute inset-0 bg-primary-dark">
             <video
@@ -53,8 +53,8 @@ export function Hero() {
                   </Lead>
                 </Reveal>
               </div>
-              <Reveal delay={260}>
-                <Button className="max-w-full" href="/questionnaires">
+              <Reveal delay={260} className="w-full md:w-auto">
+                <Button className="max-w-full max-md:w-full" href="/questionnaires">
                   Направи Въпросника Безплатно
                 </Button>
               </Reveal>

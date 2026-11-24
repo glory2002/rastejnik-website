@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44.13 31.57">
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37.26 37.26">
   <defs>
     <style>
       .cls-1 {
-        fill: #000;
+        fill: #f27a97;
       }
     </style>
   </defs>
-  <polygon class="cls-1" points="17.76 30.58 11.84 24.66 5.92 30.58 0 24.66 11.84 12.83 23.68 24.66 17.76 30.58"/>
-  <rect class="cls-1" x="7.65" y="1.73" width="8.37" height="8.37" transform="translate(-.72 10.1) rotate(-45)"/>
-  <polygon class="cls-1" points="39.61 31.57 35.1 27.06 30.59 31.57 26.07 27.06 35.1 18.03 44.13 27.06 39.61 31.57"/>
-  <rect class="cls-1" x="31.91" y="9.32" width="6.38" height="6.38" transform="translate(1.44 28.48) rotate(-45)"/>
+  <rect class="cls-1" x="7.26" y="8.41" width="6.55" height="6.55" transform="translate(-5.17 10.87) rotate(-45)"/>
+  <polygon class="cls-1" points="19.8 25.58 15.17 30.21 10.54 25.58 5.91 30.21 1.27 25.58 10.54 16.31 19.8 25.58"/>
+  <rect class="cls-1" x="26.62" y="12.73" width="4.89" height="4.89" transform="translate(-2.22 25) rotate(-45)"/>
+  <polygon class="cls-1" points="35.98 25.56 32.52 29.02 29.06 25.56 25.6 29.02 22.14 25.56 29.06 18.64 35.98 25.56"/>
 </svg>

@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165.41 109.99">
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37.26 37.26">
   <defs>
     <style>
       .cls-1 {
-        fill: #1f4fa1;
+        fill: #214fa3;
       }
     </style>
   </defs>
-  <polygon class="cls-1" points="103.38 47.96 84.16 67.19 63.48 46.51 41.35 68.64 82.71 109.99 124.06 68.64 103.38 47.96"/>
-  <rect class="cls-1" x="68.09" y="6.06" width="29.24" height="29.24" transform="translate(38.84 -52.43) rotate(45)"/>
-  <rect class="cls-1" x="130.12" y="54.02" width="29.24" height="29.24" transform="translate(90.93 -82.24) rotate(45)"/>
-  <rect class="cls-1" x="6.06" y="54.02" width="29.24" height="29.24" transform="translate(54.59 5.48) rotate(45)"/>
+  <rect class="cls-1" x="15.37" y="8.46" width="6.52" height="6.52" transform="translate(-2.83 16.61) rotate(-45)"/>
+  <rect class="cls-1" x="1.55" y="17.68" width="6.52" height="6.52" transform="translate(-13.4 9.53) rotate(-45)"/>
+  <rect class="cls-1" x="29.2" y="17.68" width="6.52" height="6.52" transform="translate(-5.3 29.08) rotate(-45)"/>
+  <polygon class="cls-1" points="9.41 20.93 14.02 16.33 18.63 20.93 23.24 16.33 27.85 20.93 18.63 30.15 9.41 20.93"/>
 </svg>

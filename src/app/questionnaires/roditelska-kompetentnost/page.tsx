@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
@@ -9,7 +10,9 @@ import {
   cardGapCompactClass,
   cardSurfaceClass,
 } from "@/components/ui/cardSurface";
-import { Display, Heading, Lead } from "@/components/ui/Typography";
+import { ListingHero } from "@/components/ListingHero";
+import { TokenIcon } from "@/components/icons/TokenIcon";
+import { Heading, Lead } from "@/components/ui/Typography";
 import { competenceAgeBands } from "@/data/parentalCompetence";
 import {
   questionnaireCategories,
@@ -25,27 +28,16 @@ const markTone: Record<QuestionnaireAccent, string> = {
 
 function CompetenceMark({ tone }: { tone: string }) {
   return (
-    <svg
-      viewBox="0 0 40.93 32.34"
+    <span
       aria-hidden
-      className={`competence-mark h-[96px] w-[96px] ${tone}`}
-    >
-      <polygon
-        points="24.81 22.79 20.4 18.38 15.99 22.79 11.58 18.38 20.4 9.56 29.22 18.38 24.81 22.79"
-      />
-      <g className="competence-mark-gem competence-mark-n">
-        <rect x="17.29" y="1.29" width="6.24" height="6.24" transform="translate(2.86 15.72) rotate(-45)" />
-      </g>
-      <g className="competence-mark-gem competence-mark-s">
-        <rect x="17.29" y="24.81" width="6.24" height="6.24" transform="translate(-13.77 22.61) rotate(-45)" />
-      </g>
-      <g className="competence-mark-gem competence-mark-e">
-        <rect x="33.4" y="15.26" width="6.24" height="6.24" transform="translate(-2.3 31.2) rotate(-45)" />
-      </g>
-      <g className="competence-mark-gem competence-mark-w">
-        <rect x="1.29" y="15.26" width="6.24" height="6.24" transform="translate(-11.7 8.5) rotate(-45)" />
-      </g>
-    </svg>
+      className={`icon-token h-[96px] w-[96px] ${tone}`}
+      style={
+        {
+          "--icon-token": 'url("/images/competence-mark.svg")',
+          "--icon-token-position": "center",
+        } as CSSProperties
+      }
+    />
   );
 }
 
@@ -69,17 +61,21 @@ export default function ParentalCompetencePage() {
             Въпросници
           </LinkButton>
 
-          <Reveal className="text-accent-orange">
-            <Display tone="inherit" className="max-w-[700px]">
-              {category.title}
-            </Display>
-          </Reveal>
-          <Reveal delay={140}>
-            <Lead className="mt-6 max-w-[560px]">
+          <ListingHero
+            title={category.title}
+            mark={
+              <TokenIcon
+                src={category.icon}
+                accent={category.accent}
+                className="size-mark shrink-0"
+              />
+            }
+          >
+            <Lead className="mt-4 max-w-hero-lead sm:mt-5">
               {category.description} Изберете възраст по-долу, за да започнете
               съответния въпросник.
             </Lead>
-          </Reveal>
+          </ListingHero>
         </Container>
       </section>
 
@@ -92,7 +88,7 @@ export default function ParentalCompetencePage() {
               <Reveal key={band.slug} delay={index * 80} className="h-full">
                 <Link
                   href={`/questionnaires/roditelska-kompetentnost/${band.slug}`}
-                  className={`group ${cardSurfaceClass} relative flex h-full flex-col items-center justify-center gap-4 bg-cream p-6 text-center transition-colors duration-200 ease-out hover:bg-white aspect-square md:aspect-auto md:h-[calc((100cqw-2*var(--spacing-card-compact))/3)] lg:h-[calc((100cqw-3*var(--spacing-card-compact))/4)]`}
+                  className={`group ${cardSurfaceClass} relative flex h-full flex-col items-center justify-center gap-4 bg-cream p-6 text-center transition-colors duration-200 ease-out hover:bg-white max-md:aspect-auto md:aspect-auto md:h-[calc((100cqw-2*var(--spacing-card-compact))/3)] lg:h-[calc((100cqw-3*var(--spacing-card-compact))/4)]`}
                 >
                   <div className="relative flex h-[112px] w-full shrink-0 items-center justify-center">
                     <CompetenceMark tone={markTone[band.accent]} />
