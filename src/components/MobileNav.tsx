@@ -2,15 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { login, logout } from "@/lib/authMock";
 import { Label, NavText } from "@/components/ui/Typography";
 
 const navLinks = [
-  { label: "За Нас", href: "/about" },
-  { label: "Въпросници", href: "/questionnaires" },
-  { label: "Ресурси", href: "/resources" },
+  { label: "За Нас", href: "/about", icon: "/images/Za-nas.svg" },
+  { label: "Въпросници", href: "/questionnaires", icon: "/images/icon-rub-01.svg" },
+  { label: "Ресурси", href: "/resources", icon: "/images/resursi.svg" },
 ];
 
 const itemClass =
@@ -68,8 +69,17 @@ export function MobileNav({
               href={link.href}
               scroll={pathname !== link.href}
               onClick={onClose}
-              className={itemClass}
+              className={`${itemClass} gap-3`}
             >
+              <span className="flex h-10 w-12 shrink-0 items-center">
+                <Image
+                  src={link.icon}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-auto max-w-12 object-contain"
+                />
+              </span>
               <NavText tone="inherit">{link.label}</NavText>
             </Link>
           </li>

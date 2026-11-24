@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ContactProvider } from "@/components/ContactModal";
+import { ScrollReset } from "@/components/ScrollReset";
 import "./globals.css";
 
 const adys = localFont({
@@ -40,6 +41,7 @@ export default function RootLayout({
     <html lang="bg" className={`${adys.variable} font-sans`}>
       <body className="antialiased">
         <ContactProvider>{children}</ContactProvider>
+        <ScrollReset />
       </body>
     </html>
   );

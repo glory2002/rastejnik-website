@@ -102,7 +102,7 @@ function Logo({
       className={`relative shrink-0 ${toneClass} ${
         isHeader
           ? "h-[28px] w-[164px] sm:h-[33px] sm:w-[194px]"
-          : "h-[36px] w-[210px] sm:h-[42px] sm:w-[246px]"
+          : "h-[28px] w-[164px] md:h-[42px] md:w-[246px]"
       }`}
     >
       <LogoMark
@@ -314,17 +314,17 @@ export function Header({
           <span className="sr-only">Меню</span>
           <span className="relative block h-4 w-5" aria-hidden>
             <span
-              className={`absolute left-0 top-0 block h-0.5 w-5 transition-transform duration-200 ${burgerTone} ${
+              className={`absolute left-0 top-0 block h-[3px] w-5 transition-transform duration-200 ${burgerTone} ${
                 menuOpen ? "translate-y-[7px] rotate-45" : ""
               }`}
             />
             <span
-              className={`absolute left-0 top-[7px] block h-0.5 w-5 transition-opacity duration-200 ${burgerTone} ${
+              className={`absolute left-0 top-[7px] block h-[3px] w-5 transition-opacity duration-200 ${burgerTone} ${
                 menuOpen ? "opacity-0" : "opacity-100"
               }`}
             />
             <span
-              className={`absolute left-0 top-[14px] block h-0.5 w-5 transition-transform duration-200 ${burgerTone} ${
+              className={`absolute left-0 top-[14px] block h-[3px] w-5 transition-transform duration-200 ${burgerTone} ${
                 menuOpen ? "-translate-y-[7px] -rotate-45" : ""
               }`}
             />

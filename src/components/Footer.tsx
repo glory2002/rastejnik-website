@@ -14,7 +14,7 @@ const platformItems = [
 const aboutItems = [
   { label: "За нас", href: "/about" },
   { label: "Новини", href: "/news" },
-  { label: "FAQs", href: "/faq" },
+  { label: "Чести въпроси", href: "/faq" },
 ];
 
 const legalItems = [
@@ -28,27 +28,27 @@ const footerLinkClass =
 export function Footer() {
   return (
     <footer className="w-full bg-primary-dark">
-      <FullWidth className="pt-section-quiet pb-cluster">
-        <Reveal className="flex flex-col gap-block lg:flex-row lg:justify-between">
+      <FullWidth className="pt-block pb-card-compact lg:pt-section-quiet lg:pb-cluster">
+        <Reveal className="flex flex-col gap-cluster lg:flex-row lg:justify-between lg:gap-block">
           <div className="max-w-[400px]">
-            <Link href="/" aria-label="Растежник начало" className="inline-flex min-h-11 items-center md:inline md:min-h-0">
+            <Link href="/" aria-label="Растежник начало" className="flex w-fit min-h-11 items-end md:inline-flex md:min-h-0 md:items-center">
               <Logo variant="footer" />
             </Link>
-            <p className="mt-stack text-base leading-[1.4] text-footer-text">
+            <p className="mt-card-copy text-label text-footer-text md:mt-stack">
               Образователна платформа за родители и специалисти, посветени на
               първите години от живота на детето.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-12 gap-y-10 sm:gap-16 lg:gap-30">
+          <div className="grid grid-cols-2 gap-x-cluster gap-y-block lg:flex lg:gap-30">
             <div>
               <h3 className="text-lg font-bold text-white max-md:leading-[1.3]">Платформа</h3>
-              <ul className="mt-cluster flex flex-col gap-1 md:gap-3">
+              <ul className="mt-stack flex flex-col md:gap-3 lg:mt-cluster">
                 {platformItems.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className={`text-base ${footerLinkClass}`}
+                      className={`text-label ${footerLinkClass}`}
                     >
                       {item.label}
                     </Link>
@@ -59,19 +59,19 @@ export function Footer() {
 
             <div>
               <h3 className="text-lg font-bold text-white max-md:leading-[1.3]">За Растежник</h3>
-              <ul className="mt-cluster flex flex-col gap-1 md:gap-3">
+              <ul className="mt-stack flex flex-col md:gap-3 lg:mt-cluster">
                 {aboutItems.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className={`text-base ${footerLinkClass}`}
+                      className={`text-label ${footerLinkClass}`}
                     >
                       {item.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <ContactTrigger className={`text-left text-base ${footerLinkClass}`}>
+                  <ContactTrigger className={`text-left text-label ${footerLinkClass}`}>
                     Контакти
                   </ContactTrigger>
                 </li>
@@ -80,11 +80,11 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <Reveal delay={120} className="mt-block flex flex-col items-start justify-between gap-4 border-t border-[rgba(255,255,255,0.13)] pt-cluster sm:flex-row sm:items-center">
+        <div className="mt-block flex flex-col items-start justify-between gap-page sm:flex-row sm:items-center">
           <p className="text-sm text-footer-text">
             © 2024 Растежник. Всички права запазени.
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          <ul className="flex flex-wrap gap-x-page gap-y-card-copy">
             {legalItems.map((item) => (
               <li key={item.label}>
                 <Link
@@ -96,7 +96,7 @@ export function Footer() {
               </li>
             ))}
           </ul>
-        </Reveal>
+        </div>
       </FullWidth>
     </footer>
   );

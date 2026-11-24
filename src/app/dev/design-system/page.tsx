@@ -125,7 +125,7 @@ const ageTabToken = {
 
 const accentCardClass = {
   pink: "bg-accent-pink-light text-accent-pink",
-  orange: "bg-cream-solid text-accent-orange",
+  orange: "bg-accent-orange-light text-accent-orange-ink",
   green: "bg-accent-green-light text-accent-green",
   blue: "bg-accent-blue-light text-accent-blue",
 } as const;

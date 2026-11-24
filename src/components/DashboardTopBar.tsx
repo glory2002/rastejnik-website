@@ -100,17 +100,17 @@ export function DashboardTopBar() {
         >
           <span className="relative block h-4 w-5" aria-hidden>
             <span
-              className={`absolute left-0 top-0 block h-0.5 w-5 bg-primary transition-transform duration-200 ${
+              className={`absolute left-0 top-0 block h-[3px] w-5 bg-primary transition-transform duration-200 ${
                 menuOpen ? "translate-y-[7px] rotate-45" : ""
               }`}
             />
             <span
-              className={`absolute left-0 top-[7px] block h-0.5 w-5 bg-primary transition-opacity duration-200 ${
+              className={`absolute left-0 top-[7px] block h-[3px] w-5 bg-primary transition-opacity duration-200 ${
                 menuOpen ? "opacity-0" : "opacity-100"
               }`}
             />
             <span
-              className={`absolute left-0 top-[14px] block h-0.5 w-5 bg-primary transition-transform duration-200 ${
+              className={`absolute left-0 top-[14px] block h-[3px] w-5 bg-primary transition-transform duration-200 ${
                 menuOpen ? "-translate-y-[7px] -rotate-45" : ""
               }`}
             />

@@ -163,21 +163,21 @@ function TrafficLight({
 }) {
   return (
     <div className="flex flex-col items-center gap-4">
-      <div className="flex items-center gap-3 sm:gap-5">
+      <div className="flex items-center gap-3">
         {trafficLightOrder.map((dot) => {
           const isActive = dot === level;
           return (
             <div
               key={dot}
-              className={`relative flex h-11 w-11 shrink-0 origin-center items-center justify-center transition-transform duration-300 ease-out ${
+              className={`relative flex h-14 w-14 shrink-0 origin-center items-center justify-center transition-transform duration-300 ease-out ${
                 isActive
-                  ? `${trafficLightActiveBg[dot]} z-10 rotate-45 scale-[1.15] traffic-light-active`
-                  : `${trafficLightIdleBg[dot]} z-0 rotate-45 scale-100`
+                  ? `${trafficLightActiveBg[dot]} z-10 rotate-45 scale-100 traffic-light-active`
+                  : `${trafficLightIdleBg[dot]} z-0 rotate-45 scale-[0.57]`
               }`}
             >
               {isActive && (
                 <TrafficLightIcon
-                  className={`h-10 w-10 ${trafficLightActiveInk[dot]}`}
+                  className={`h-12 w-12 ${trafficLightActiveInk[dot]}`}
                 />
               )}
             </div>

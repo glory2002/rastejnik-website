@@ -25,6 +25,8 @@
   --color-accent-pink: #f27a97;
   /* Same gold as secondary — kept so the pink/orange/green/blue accent set stays complete. */
   --color-accent-orange: var(--color-secondary);
+  /* Darker orange for age-card titles on a light fill. */
+  --color-accent-orange-ink: #bf5f00;
   --color-accent-green: #6d954b;
   --color-accent-blue: #476abf;
   /* Status red for the results screen's traffic-light indicator (no green/orange equivalent needed — those reuse --color-primary / --color-accent-orange). */
@@ -2724,10 +2726,10 @@ input[type="month"]::-webkit-calendar-picker-indicator {
 @keyframes traffic-light-pulse {
   0%,
   100% {
-    scale: 1.15;
+    scale: 1;
   }
   50% {
-    scale: 1.3;
+    scale: 1.06;
   }
 }
 

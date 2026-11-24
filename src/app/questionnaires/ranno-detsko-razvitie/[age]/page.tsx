@@ -29,7 +29,7 @@ const heroBackground: Record<QuestionnaireAccent, string> = {
 
 const heroTitle: Record<QuestionnaireAccent, string> = {
   pink: "text-accent-pink",
-  orange: "text-accent-orange",
+  orange: "text-accent-orange-ink",
   green: "text-accent-green",
   blue: "text-accent-blue",
 };
