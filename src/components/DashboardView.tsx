@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -19,6 +20,7 @@ import {
   type DashboardChild,
   type DashboardTable,
   type EarlyDevelopmentBand,
+  type ParentalDomainScore,
   type ParentalQuestionnaireResult,
 } from "@/data/dashboardMock";
 import { feedbackForScore, type DomainGuidance } from "@/data/questionBank";
@@ -1103,6 +1105,283 @@ export function ResultsTable({
 }
 
 /**
+ * Several anonymous completions of the parent–specialist questionnaire.
+ * Domains stay on the rows. On a phone, one specialist at a time.
+ * From the tablet up, the fills are numbered columns. Only whole columns
+ * stay in view, and the rest scroll. The word „Специалист“ is once.
+ * No personal names and no specialist type.
+ * A missing completion is omitted, so the row never ends in an empty cell.
+ */
+function SpecialistFillsTable({
+  fills,
+  onOpen,
+}: {
+  fills: ParentalDomainScore[][];
+  onOpen: (domain: string, percentage: number) => void;
+}) {
+  const domains = fills[0]?.map((score) => score.domain) ?? [];
+  const frameRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [columnFit, setColumnFit] = useState(fills.length);
+  const [scrollMetrics, setScrollMetrics] = useState({
+    scrollLeft: 0,
+    scrollWidth: 1,
+    clientWidth: 1,
+  });
+  const maxScroll = Math.max(
+    0,
+    scrollMetrics.scrollWidth - scrollMetrics.clientWidth,
+  );
+  const showScrollbar = maxScroll > 2;
+  const thumbRatio = Math.min(
+    1,
+    scrollMetrics.clientWidth / scrollMetrics.scrollWidth,
+  );
+  const thumbWidthPct = Math.max(thumbRatio * 100, 10);
+  const thumbLeftPct =
+    maxScroll > 0
+      ? (scrollMetrics.scrollLeft / maxScroll) * (100 - thumbWidthPct)
+      : 0;
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    function updateScrollHints() {
+      const node = scrollRef.current;
+      const frame = frameRef.current;
+      if (!node || !frame) return;
+      const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const room = frame.clientWidth - 10.5 * rem;
+      const nextFit = Math.min(
+        fills.length,
+        Math.max(1, Math.floor(room / (3 * rem))),
+      );
+      setColumnFit((current) => (current === nextFit ? current : nextFit));
+      const { scrollLeft, scrollWidth, clientWidth } = node;
+      setScrollMetrics({ scrollLeft, scrollWidth, clientWidth });
+    }
+
+    updateScrollHints();
+    el.addEventListener("scroll", updateScrollHints, { passive: true });
+    const observer = new ResizeObserver(updateScrollHints);
+    observer.observe(el);
+    if (frameRef.current) observer.observe(frameRef.current);
+    return () => {
+      el.removeEventListener("scroll", updateScrollHints);
+      observer.disconnect();
+    };
+  }, [fills.length]);
+
+  function scrollByThumbDelta(clientX: number, startX: number, startScroll: number) {
+    const track = trackRef.current;
+    const scroller = scrollRef.current;
+    if (!track || !scroller || maxScroll <= 0) return;
+    const trackWidth = track.clientWidth;
+    const thumbWidth = (thumbWidthPct / 100) * trackWidth;
+    const scrollableTrack = Math.max(1, trackWidth - thumbWidth);
+    scroller.scrollLeft =
+      startScroll + ((clientX - startX) / scrollableTrack) * maxScroll;
+  }
+
+  function onThumbPointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    event.preventDefault();
+    event.stopPropagation();
+    const startX = event.clientX;
+    const startScroll = scrollRef.current?.scrollLeft ?? 0;
+    const thumb = event.currentTarget;
+    thumb.setPointerCapture(event.pointerId);
+
+    function onMove(ev: PointerEvent) {
+      scrollByThumbDelta(ev.clientX, startX, startScroll);
+    }
+    function onUp(ev: PointerEvent) {
+      thumb.releasePointerCapture(ev.pointerId);
+      thumb.removeEventListener("pointermove", onMove);
+      thumb.removeEventListener("pointerup", onUp);
+    }
+    thumb.addEventListener("pointermove", onMove);
+    thumb.addEventListener("pointerup", onUp);
+  }
+
+  const shown = Math.min(activeIndex, Math.max(fills.length - 1, 0));
+  const shownFill = fills[shown] ?? [];
+  const scrollerWidth =
+    columnFit >= fills.length
+      ? "100%"
+      : `calc(10.5rem + ${columnFit} * 3rem)`;
+
+  return (
+    <>
+      <div className="flex flex-col md:hidden">
+        <div className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center pb-2">
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-border bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
+            aria-label="Предишен специалист"
+            disabled={shown === 0}
+            onClick={() => setActiveIndex((index) => Math.max(0, index - 1))}
+          >
+            <ButtonArrowIcon className="h-[14px] w-[9px] -scale-x-100" />
+          </button>
+          <div
+            aria-live="polite"
+            className="px-2 text-center text-[16px] font-bold leading-[1.3] text-primary-dark/55"
+          >
+            Специалист {shown + 1}
+          </div>
+          <button
+            type="button"
+            className="flex h-11 w-11 items-center justify-center justify-self-end rounded-full border-[1.5px] border-border bg-white text-primary disabled:pointer-events-none disabled:opacity-40"
+            aria-label="Следващ специалист"
+            disabled={shown >= fills.length - 1}
+            onClick={() =>
+              setActiveIndex((index) => Math.min(fills.length - 1, index + 1))
+            }
+          >
+            <ButtonArrowIcon className="h-[14px] w-[9px]" />
+          </button>
+        </div>
+        {domains.map((domain) => {
+          const percentage =
+            shownFill.find((score) => score.domain === domain)?.percentage ?? 0;
+          return (
+            <button
+              key={domain}
+              type="button"
+              onClick={() => onOpen(domain, percentage)}
+              aria-label={`Специалист ${shown + 1}, ${domain}: ${percentage}%`}
+              className="group -mx-4 flex items-center justify-between gap-3 border-t border-border-subtle px-4 py-2.5 text-left transition-colors duration-150 first:border-t-0 hover:bg-cream focus-visible:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span className="min-w-0 text-[16px] font-bold leading-[1.3] text-primary-dark transition-colors duration-150 group-hover:text-primary">
+                {domain}
+              </span>
+              <span
+                className="inline-flex min-w-[64px] shrink-0 items-center justify-center gap-1.5 px-3.5 py-2.5"
+                style={{ backgroundColor: resultTierColorLight(percentage) }}
+              >
+                <span
+                  className="text-label font-bold"
+                  style={{ color: resultTierColor(percentage) }}
+                >
+                  {percentage}%
+                </span>
+                <ButtonArrowIcon className="h-[14px] w-[9px] shrink-0 text-primary-dark/40 transition-colors duration-150 group-hover:text-secondary" />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div ref={frameRef} className="-mx-4 hidden flex-col gap-1.5 md:flex">
+        <div className="relative" style={{ width: scrollerWidth }}>
+          <div
+            ref={scrollRef}
+            className="results-table-scroll w-full snap-x snap-mandatory overflow-x-auto"
+          >
+            <div
+              className="grid w-max min-w-full pr-4"
+              style={{
+                gridTemplateColumns: `10.5rem repeat(${fills.length}, 3rem)`,
+              }}
+            >
+              <div className="sticky left-0 z-10 flex items-end bg-white pb-1 pl-4 pr-2 text-[16px] font-bold leading-[1.3] text-primary-dark/55">
+                Специалист
+              </div>
+              {fills.map((_, index) => (
+                <span
+                  key={index}
+                  className="snap-start scroll-ml-[10.5rem] pb-1 text-center text-label font-bold text-primary-dark/45"
+                >
+                  {index + 1}
+                </span>
+              ))}
+              {domains.map((domain) => (
+                <Fragment key={domain}>
+                  <div className="sticky left-0 z-10 flex items-center border-t border-border-subtle bg-white py-2 pl-4 pr-2 text-[16px] font-bold leading-[1.3] text-primary-dark">
+                    {domain}
+                  </div>
+                  {fills.map((fill, index) => {
+                    const percentage =
+                      fill.find((score) => score.domain === domain)?.percentage ??
+                      0;
+                    return (
+                      <div
+                        key={index}
+                        className="flex snap-start scroll-ml-[10.5rem] items-center justify-center border-t border-border-subtle py-2"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onOpen(domain, percentage)}
+                          aria-label={`Специалист ${index + 1}, ${domain}: ${percentage}%`}
+                          className="inline-flex h-11 w-11 items-center justify-center text-label font-bold transition-colors hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                          style={{
+                            backgroundColor: resultTierColorLight(percentage),
+                            color: resultTierColor(percentage),
+                          }}
+                        >
+                          {percentage}%
+                        </button>
+                      </div>
+                    );
+                  })}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+          <div
+            aria-hidden
+            className={`pointer-events-none absolute inset-y-0 right-0 z-20 w-10 bg-gradient-to-l from-white to-transparent transition-opacity duration-200 ${
+              showScrollbar &&
+              scrollMetrics.scrollLeft + scrollMetrics.clientWidth <
+                scrollMetrics.scrollWidth - 2
+                ? "opacity-100"
+                : "opacity-0"
+            }`}
+          />
+        </div>
+        {showScrollbar ? (
+          <div
+            ref={trackRef}
+            role="scrollbar"
+            aria-orientation="horizontal"
+            aria-valuenow={Math.round(scrollMetrics.scrollLeft)}
+            aria-valuemin={0}
+            aria-valuemax={Math.round(maxScroll)}
+            className="relative mx-4 h-2 cursor-pointer bg-primary-wash"
+            onPointerDown={(event) => {
+              if (event.target !== event.currentTarget) return;
+              const track = trackRef.current;
+              const scroller = scrollRef.current;
+              if (!track || !scroller || maxScroll <= 0) return;
+              const rect = track.getBoundingClientRect();
+              const clickRatio = (event.clientX - rect.left) / rect.width;
+              const thumbWidth = (thumbWidthPct / 100) * rect.width;
+              const targetCenter = clickRatio * rect.width - thumbWidth / 2;
+              const scrollableTrack = Math.max(1, rect.width - thumbWidth);
+              scroller.scrollLeft = (targetCenter / scrollableTrack) * maxScroll;
+            }}
+          >
+            <div
+              className="absolute top-0 h-full cursor-grab active:cursor-grabbing"
+              style={{
+                width: `${thumbWidthPct}%`,
+                left: `${thumbLeftPct}%`,
+                backgroundImage:
+                  "linear-gradient(90deg, var(--color-primary-wash) 0%, var(--color-primary) 72%, color-mix(in srgb, var(--color-primary) 55%, var(--color-primary-dark) 45%) 100%)",
+              }}
+              onPointerDown={onThumbPointerDown}
+            />
+          </div>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
+/**
  * Lightweight dashboard tile — same identity as the questionnaires page
  * (icon + title), without marketing copy or large promo padding.
  */
@@ -1212,7 +1491,25 @@ function ParentalQuestionnaireCard({
             })}
           </div>
         ) : null}
+        {item.fills && item.fills.length > 1 ? (
+          <SpecialistFillsTable
+            fills={item.fills}
+            onOpen={(domain, percentage) =>
+              setGuidance({
+                domain,
+                intervalLabel: "Резултат",
+                percentage,
+                guidance: specialistDomainGuidance,
+              })
+            }
+          />
+        ) : (
         <div className="flex flex-col">
+          {item.slug === "roditel-specialist" ? (
+            <div className="pb-1 text-[16px] font-bold leading-[1.3] text-primary-dark/55">
+              Специалист
+            </div>
+          ) : null}
           {domains.map((result) => (
             <button
               key={`${activeBand?.id ?? "all"}-${result.domain}`}
@@ -1249,6 +1546,7 @@ function ParentalQuestionnaireCard({
             </button>
           ))}
         </div>
+        )}
         {guidancePopup}
       </div>
     );

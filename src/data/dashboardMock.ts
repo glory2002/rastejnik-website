@@ -66,6 +66,12 @@ export interface ParentalQuestionnaireResult {
   cell: DashboardCell;
   /** Per-domain scores, in questionnaire order. Absent until the test is done. */
   domainResults?: ParentalDomainScore[];
+  /**
+   * Anonymous repeat fills of the parent–specialist questionnaire.
+   * Each entry is one completion. No names and no specialist type.
+   * Only completed fills are listed, so unfinished ones leave no empty column.
+   */
+  fills?: ParentalDomainScore[][];
   /** When set, the card shows these age tabs instead of one flat list. */
   ageBands?: ParentalAgeBand[];
 }
@@ -161,13 +167,26 @@ const petyaLiteracyDomains: ParentalDomainScore[] = [
 const specialistDomainNames = [
   ...new Set(parentalSpecialistQuestions.map((question) => question.domain)),
 ];
-const petyaSpecialistScores = [78, 70, 64, 74, 82, 64];
-const petyaSpecialistDomains: ParentalDomainScore[] = specialistDomainNames.map(
-  (domain, index) => ({
+function specialistFill(scores: number[]): ParentalDomainScore[] {
+  return specialistDomainNames.map((domain, index) => ({
     domain,
-    percentage: petyaSpecialistScores[index] ?? 72,
-  }),
-);
+    percentage: scores[index] ?? 0,
+  }));
+}
+
+/** Ten anonymous completions. Extra columns scroll; none are left empty. */
+const petyaSpecialistFills: ParentalDomainScore[][] = [
+  specialistFill([78, 70, 64, 74, 82, 64]),
+  specialistFill([74, 68, 72, 80, 76, 70]),
+  specialistFill([84, 76, 60, 70, 88, 66]),
+  specialistFill([70, 62, 58, 76, 80, 72]),
+  specialistFill([81, 66, 74, 68, 90, 60]),
+  specialistFill([72, 80, 66, 84, 78, 74]),
+  specialistFill([86, 74, 70, 62, 92, 68]),
+  specialistFill([68, 72, 80, 78, 74, 82]),
+  specialistFill([76, 64, 58, 72, 84, 70]),
+  specialistFill([80, 78, 66, 86, 70, 64]),
+];
 
 /** Иванчо’s filled parental questionnaires. Averages match the card scores. */
 const ivanchoLiteracyDomains: ParentalDomainScore[] = [
@@ -181,18 +200,16 @@ const ivanchoCompetenceDomains = competenceDomains(ivanchoCompetenceScores);
 const ivanchoCompetenceBands = competenceAgeBands(ivanchoCompetenceScores, [
   84, 76, 72, 80, 88, 66,
 ]);
-const ivanchoSpecialistScores = [66, 74, 58, 70, 80, 72];
-const ivanchoSpecialistDomains: ParentalDomainScore[] = specialistDomainNames.map(
-  (domain, index) => ({
-    domain,
-    percentage: ivanchoSpecialistScores[index] ?? 70,
-  }),
-);
+/** One completion only — the table has a single column and no empty extras. */
+const ivanchoSpecialistFills: ParentalDomainScore[][] = [
+  specialistFill([66, 74, 58, 70, 80, 72]),
+];
 
 function withParentalDomains(
   items: ParentalQuestionnaireResult[],
   domains: Record<string, ParentalDomainScore[]>,
   competenceBands?: ParentalAgeBand[],
+  specialistFills?: ParentalDomainScore[][],
 ): ParentalQuestionnaireResult[] {
   return items.map((item) => {
     if (item.slug === "roditelska-kompetentnost" && competenceBands) {
@@ -200,6 +217,13 @@ function withParentalDomains(
         ...item,
         domainResults: domains[item.slug],
         ageBands: competenceBands,
+      };
+    }
+    if (item.slug === "roditel-specialist" && specialistFills?.length) {
+      return {
+        ...item,
+        domainResults: specialistFills[0],
+        fills: specialistFills,
       };
     }
     return domains[item.slug]
@@ -367,9 +391,10 @@ export const dashboardChildren: DashboardChild[] = [
       {
         "roditelska-gramotnost": ivanchoLiteracyDomains,
         "roditelska-kompetentnost": ivanchoCompetenceDomains,
-        "roditel-specialist": ivanchoSpecialistDomains,
+        "roditel-specialist": ivanchoSpecialistFills[0],
       },
       ivanchoCompetenceBands,
+      ivanchoSpecialistFills,
     ),
   },
   {
@@ -398,9 +423,10 @@ export const dashboardChildren: DashboardChild[] = [
       {
         "roditelska-gramotnost": petyaLiteracyDomains,
         "roditelska-kompetentnost": petyaCompetenceDomains,
-        "roditel-specialist": petyaSpecialistDomains,
+        "roditel-specialist": petyaSpecialistFills[0],
       },
       petyaCompetenceBands,
+      petyaSpecialistFills,
     ),
   },
 ];
